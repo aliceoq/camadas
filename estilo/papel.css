@@ -1,6 +1,6 @@
 /* O visual do Camadas: tudo pintado direto no papel, sem caixas. Vem depois do por-do-sol.css e muda só o que é diferente.
    A página é papel de aquarela, então fica clara também no tema escuro. */
-:root{--pds-fundo:#FBF9F4;--pds-superficie:transparent;--pds-borda:#E4DDD3;--pds-acao:#2A1A3E;--pds-sobre-acao:#fff;--largura:min(92vw,94rem);--lado:calc((100vw - var(--largura))/2)}
+:root{--pds-fundo:#FBF9F4;--pds-superficie:transparent;--pds-borda:#E4DDD3;--pds-acao:#2A1A3E;--pds-sobre-acao:#fff;--largura:min(92vw,64rem);--lado:calc((100vw - var(--largura))/2)}
 body{background:#FBF9F4 url(../visual/papel.webp) 0 0/640px;font-weight:400;overflow-x:clip}
 h2{font-size:clamp(1.65rem,1.3rem + 1.4vw,2.2rem);text-wrap:balance}
 .pds-folha{max-width:none;padding:0 var(--lado) var(--pds-esp-8)}
