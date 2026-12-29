@@ -1,9 +1,9 @@
-# Foto em aquarela
+# Camadas
 
-Transforma uma foto em aquarela e mostra o passo a passo para pintar. Tudo roda no navegador: a foto não sai do aparelho, e não há servidor nem serviço pago.
+Sua foto em aquarela, camada por camada. O programa pinta a foto e mostra o passo a passo para pintar. Tudo roda no navegador: a foto não sai do aparelho, e não há servidor nem serviço pago.
 
-- Página: https://aliceoq.github.io/aquarela/
-- Explicação: https://aliceoq.github.io/aquarela/como-funciona.html
+- Página: https://aliceoq.github.io/camadas/
+- Explicação: https://aliceoq.github.io/camadas/como-funciona.html
 
 ## Rodar no computador
 
@@ -13,7 +13,7 @@ Precisa do [Node.js](https://nodejs.org/). Não há nada para instalar.
 node servidor.mjs
 ```
 
-Depois abra http://localhost:8124/aquarela/
+Depois abra http://localhost:8124/camadas/
 
 ## O que tem em cada arquivo
 

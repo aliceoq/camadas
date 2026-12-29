@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-acao="pessego" data-fundo="canto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foto em aquarela</title>
+<html lang="pt-BR" data-acao="pessego" data-fundo="canto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camadas · sua foto em aquarela</title>
 <meta name="description" content="Transforme uma foto em aquarela e veja o passo a passo para pintar. Tudo acontece no seu navegador."><link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Bagel+Fat+One&display=swap">
 <link rel="stylesheet" href="estilo/por-do-sol.css"><link rel="stylesheet" href="estilo/estampa-estrelas.css">
@@ -21,8 +21,8 @@ footer{margin:var(--pds-esp-8) 0 var(--pds-esp-8)}
 @media(max-width:46rem){header{padding-top:var(--pds-esp-5)}#obra{grid-template-columns:minmax(0,1fr)}#obra figure{order:-1}#tela{max-height:none}#foto{max-height:9rem}#lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-3)}#petalas{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-3)}.grade .pds-cartao{padding:var(--pds-esp-3);border-radius:18px}.cab{gap:var(--pds-esp-1)}.cab i{width:1.1rem;height:1.1rem}}
 </style></head><body><div class="pds-folha">
 <nav class="pds-nav" aria-label="Principal"><ul class="pds-nav__links"><li><a class="pds-nav__link" href="./" aria-current="page">Pintar</a></li><li><a class="pds-nav__link" href="como-funciona.html">Como funciona</a></li></ul></nav>
-<header><h1 class="pds-nome">Foto em aquarela</h1>
-<p class="abre pds-texto-suave">Escolha uma foto de flor, paisagem, casas ou uma pessoa. Você recebe a aquarela e o passo a passo para pintar.</p>
+<header><h1 class="pds-nome">Camadas</h1>
+<p class="abre pds-texto-suave">Sua foto em aquarela, camada por camada. Escolha uma flor, paisagem, casas ou uma pessoa e veja o passo a passo para pintar.</p>
 <div class="acoes"><button class="pds-botao" id="escolhe" type="button">Escolher foto</button><button class="pds-botao pds-botao--contorno" id="exemplo" type="button">Usar a flor de exemplo</button></div><input type="file" id="arquivo" accept="image/*" hidden>
 <p class="pds-ajuda">A foto não sai do seu aparelho. Na primeira vez, a página baixa cerca de 107&nbsp;MB para conseguir pintar.</p></header>
 <main>
@@ -37,7 +37,7 @@ footer{margin:var(--pds-esp-8) 0 var(--pds-esp-8)}
 <section id="passos" hidden><h2>Passo a passo</h2><p class="pds-texto-suave">As bolinhas são as cores que entram em cada passo.</p><ol class="grade" id="lista"></ol><button class="pds-botao pds-botao--contorno" id="folha" type="button">Baixar passo a passo</button></section>
 <section id="deperto" hidden><h2 id="titperto"></h2><p class="pds-texto-suave">Em cima, só a tinta que entra em cada passo. Embaixo, como a pintura vai ficando.</p><ul class="grade" id="petalas"></ul></section>
 </main>
-<footer><a class="pds-link" href="https://github.com/aliceoq/aquarela">Ver o código no GitHub</a></footer>
+<footer><a class="pds-link" href="https://github.com/aliceoq/camadas">Ver o código no GitHub</a></footer>
 </div><script type="module">
 import {festejar} from './estilo/por-do-sol.js';
 const $=i=>document.getElementById(i), w=new Worker('./trabalho.js',{type:'module'}), x=$('tela').getContext('2d'), q=new URLSearchParams(location.search), calmo=matchMedia('(prefers-reduced-motion:reduce)'); let espera=null, pronta=false, falhou=false, semente=55, folhas=null;   // folhas: o que está na tela, para ver de novo e baixar

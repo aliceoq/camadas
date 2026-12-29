@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-acao="pessego" data-fundo="canto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Como funciona · Foto em aquarela</title>
-<meta name="description" content="Como a página transforma uma foto em aquarela: os modelos SAM 2.1 e TEED no navegador, WebGPU e a simulação de água e pigmento."><link rel="icon" href="favicon.svg">
+<html lang="pt-BR" data-acao="pessego" data-fundo="canto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Como funciona · Camadas</title>
+<meta name="description" content="Como o Camadas transforma uma foto em aquarela: os modelos SAM 2.1 e TEED no navegador, WebGPU e a simulação de água e pigmento."><link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Bagel+Fat+One&display=swap">
 <link rel="stylesheet" href="estilo/por-do-sol.css"><link rel="stylesheet" href="estilo/estampa-estrelas.css">
 <style>
@@ -25,7 +25,7 @@ footer{margin:var(--pds-esp-8) 0}
 <p>O GitHub Pages só entrega arquivos. Ele não executa nada e não recebe a sua foto. Quem faz as contas é o computador ou celular de quem abriu a página, nesta ordem:</p>
 <ol class="etapas">
 <li><b>Baixar.</b> O navegador baixa a página, os modelos e o motor que roda os modelos: cerca de 107&nbsp;MB com placa de vídeo, ou 91&nbsp;MB sem.</li>
-<li><b>Guardar.</b> Os modelos ficam no Cache Storage do navegador, com o nome <code>aquarela-1</code>. Na próxima visita eles vêm do disco. Limpar os dados do site apaga tudo.</li>
+<li><b>Guardar.</b> Os modelos ficam no Cache Storage do navegador, com o nome <code>camadas-1</code>. Na próxima visita eles vêm do disco. Limpar os dados do site apaga tudo.</li>
 <li><b>Abrir a foto.</b> Ela é lida direto do seu disco para a memória da aba. Não existe código de envio.</li>
 <li><b>Separar o trabalho.</b> As contas rodam em um Web Worker, uma linha de execução à parte. Por isso a página não trava enquanto pinta.</li>
 <li><b>Escolher onde calcular.</b> O Worker procura uma placa de vídeo com WebGPU e suporte a <code>shader-f16</code>. Se achar, o SAM roda nela. Se não achar, ou se der erro, roda no processador com WebAssembly.</li>
