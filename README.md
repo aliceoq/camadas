@@ -37,6 +37,6 @@ Depois abra http://localhost:8124/aquarela/
 
 ## Licenças de terceiros
 
-- [SAM 2.1](https://github.com/facebookresearch/sam2), da Meta: Apache 2.0. Modelo tiny convertido para ONNX, em versões reduzidas (fp16 e int8). Texto em `licencas/SAM2-Apache-2.0.txt`.
+- [SAM 2.1](https://github.com/facebookresearch/sam2), da Meta: Apache 2.0. Modelo tiny em ONNX (fp16 e int8), da [onnx-community](https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX). Texto em `licencas/SAM2-Apache-2.0.txt`.
 - [TEED](https://github.com/xavysp/TEED), de Xavier Soria Poma: MIT. Convertido para ONNX. Texto em `licencas/TEED-MIT.txt`.
 - [ONNX Runtime](https://github.com/microsoft/onnxruntime), da Microsoft: MIT. Texto em `motor/LICENSE`.

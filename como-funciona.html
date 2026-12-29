@@ -1,63 +1,136 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-acao="pessego" data-fundo="canto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Como funciona · Foto em aquarela</title>
-<meta name="description" content="Como a página transforma uma foto em aquarela: separa as partes, escolhe as cores e simula a água."><link rel="icon" href="favicon.svg">
+<meta name="description" content="Como a página transforma uma foto em aquarela: os modelos SAM 2.1 e TEED no navegador, WebGPU e a simulação de água e pigmento."><link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Bagel+Fat+One&display=swap">
 <link rel="stylesheet" href="estilo/por-do-sol.css"><link rel="stylesheet" href="estilo/estampa-estrelas.css">
 <style>
-header{padding:var(--pds-esp-7) 0 var(--pds-esp-5)}header p{max-width:30rem;margin:2.2rem 0 0}
-section{margin-top:var(--pds-esp-8)}section>p{max-width:38rem}section>p:last-child{margin-bottom:0}
+header{padding:var(--pds-esp-7) 0 var(--pds-esp-6)}header p{max-width:30rem;margin:2.2rem 0 0}
+section{margin-top:var(--pds-esp-8);scroll-margin-top:var(--pds-esp-5)}section>p,.etapas{max-width:42rem}section>p:last-child{margin-bottom:0}h3{margin:var(--pds-esp-6) 0 var(--pds-esp-2)}
+section>:is(.pds-tabela-rolagem,.pds-bloco-codigo){max-width:52rem;margin:var(--pds-esp-5) 0}.pds-tabela td{vertical-align:top}
+.indice{display:flex;flex-wrap:wrap;gap:var(--pds-esp-3) var(--pds-esp-5);max-width:42rem;margin:0;padding:0;list-style:none}
+.etapas{margin:var(--pds-esp-4) 0;padding-left:1.4em}.etapas li{margin-bottom:var(--pds-esp-3)}.etapas li::marker{color:var(--pds-destaque);font-weight:700}
 .fila{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--pds-esp-4);margin:var(--pds-esp-5) 0 0;padding:0;list-style:none}.fila .pds-cartao{padding:var(--pds-esp-4)}
 figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:var(--pds-raio-p)}figcaption{margin-top:var(--pds-esp-3)}figcaption b{display:block}
-.pds-lista{max-width:46rem}
+.pds-lista{max-width:46rem;margin:var(--pds-esp-5) 0}
 footer{margin:var(--pds-esp-8) 0}
-@media(max-width:46rem){header{padding-top:var(--pds-esp-5)}section{margin-top:var(--pds-esp-7)}.fila{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-3)}.fila .pds-cartao{padding:var(--pds-esp-3);border-radius:18px}}
+@media(max-width:46rem){header{padding-top:var(--pds-esp-5)}section{margin-top:var(--pds-esp-7)}.fila{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-3)}.fila .pds-cartao{padding:var(--pds-esp-3);border-radius:18px}.pds-bloco-codigo{font-size:.75rem;padding:var(--pds-esp-4)}}
 </style></head><body><div class="pds-folha">
 <nav class="pds-nav" aria-label="Principal"><ul class="pds-nav__links"><li><a class="pds-nav__link" href="./">Pintar</a></li><li><a class="pds-nav__link" href="como-funciona.html" aria-current="page">Como funciona</a></li></ul></nav>
 <header><h1 class="pds-nome">Como funciona</h1>
-<p class="pds-texto-suave">A página descobre o que tem na foto, escolhe as cores e calcula como a água espalharia a tinta no papel.</p></header>
+<p class="pds-texto-suave">Dois modelos de visão leem a foto. Depois, uma simulação de água e pigmento em JavaScript pinta. Tudo roda no seu navegador.</p></header>
 <main>
-<section><h2>1. Achar as partes da foto</h2>
-<p>Dois modelos pequenos de inteligência artificial olham a foto. Um separa as partes: cada flor, cada botão, o caule. O outro acha as linhas, que ajudam a fazer o lápis.</p>
-<p>Eles só dizem onde está cada coisa. Quem pinta são contas escritas para imitar água e tinta.</p>
+<nav aria-label="Nesta página"><ul class="indice"><li><a class="pds-link" href="#maquina">Na sua máquina</a></li><li><a class="pds-link" href="#modelos">Modelos</a></li><li><a class="pds-link" href="#partes">Da máscara às partes</a></li><li><a class="pds-link" href="#cor">Cor</a></li><li><a class="pds-link" href="#agua">Água</a></li><li><a class="pds-link" href="#passos">Passo a passo</a></li><li><a class="pds-link" href="#cenas">Cenas e retratos</a></li><li><a class="pds-link" href="#tempo">Tempo</a></li><li><a class="pds-link" href="#limites">Limites</a></li><li><a class="pds-link" href="#fontes">Fontes</a></li></ul></nav>
+
+<section id="maquina"><h2>Como roda na sua máquina</h2>
+<p>O GitHub Pages só entrega arquivos. Ele não executa nada e não recebe a sua foto. Quem faz as contas é o computador ou celular de quem abriu a página, nesta ordem:</p>
+<ol class="etapas">
+<li><b>Baixar.</b> O navegador baixa a página, os modelos e o motor que roda os modelos: cerca de 107&nbsp;MB com placa de vídeo, ou 91&nbsp;MB sem.</li>
+<li><b>Guardar.</b> Os modelos ficam no Cache Storage do navegador, com o nome <code>aquarela-1</code>. Na próxima visita eles vêm do disco. Limpar os dados do site apaga tudo.</li>
+<li><b>Abrir a foto.</b> Ela é lida direto do seu disco para a memória da aba. Não existe código de envio.</li>
+<li><b>Separar o trabalho.</b> As contas rodam em um Web Worker, uma linha de execução à parte. Por isso a página não trava enquanto pinta.</li>
+<li><b>Escolher onde calcular.</b> O Worker procura uma placa de vídeo com WebGPU e suporte a <code>shader-f16</code>. Se achar, o SAM roda nela. Se não achar, ou se der erro, roda no processador com WebAssembly.</li>
+<li><b>Devolver a imagem.</b> A cada etapa o Worker passa os pixels para a página, que desenha em um <code>&lt;canvas&gt;</code>. Os botões de baixar criam o PNG ali mesmo.</li></ol>
+<div class="pds-tabela-rolagem" role="region" aria-label="Onde cada parte roda" tabindex="0"><table class="pds-tabela"><thead><tr><th scope="col">Parte</th><th scope="col">Onde roda</th><th scope="col">Tecnologia</th></tr></thead><tbody><tr><td>Botões e desenho na tela</td><td>Linha principal</td><td>HTML e Canvas 2D</td></tr><tr><td>Preparar a foto</td><td>Worker, processador</td><td>OffscreenCanvas</td></tr><tr><td>TEED (linhas)</td><td>Worker, processador</td><td>WebAssembly</td></tr><tr><td>SAM 2.1 (partes)</td><td>Placa de vídeo</td><td>WebGPU, ou WebAssembly sem placa</td></tr><tr><td>Pintura inteira</td><td>Worker, processador</td><td>JavaScript puro, em <code>Float32Array</code></td></tr></tbody></table></div>
+<p>Dá para conferir. Pinte uma foto, desligue a internet e, sem recarregar a página, escolha outra. Ela pinta do mesmo jeito.</p>
+<p class="pds-texto-suave">O que sai do aparelho são os pedidos de arquivos, como em qualquer site: ao GitHub, pela página e pelos modelos, e ao Google Fonts, pelas letras.</p></section>
+
+<section id="modelos"><h2>Os dois modelos</h2>
+<p>Eles não geram imagem. Um responde “o que está neste ponto?” e o outro “aqui tem uma linha?”.</p>
+<div class="pds-tabela-rolagem" role="region" aria-label="Modelos usados" tabindex="0"><table class="pds-tabela"><thead><tr><th scope="col">Modelo</th><th scope="col">Faz</th><th scope="col">Parâmetros</th><th scope="col">Arquivo</th><th scope="col">Precisão</th></tr></thead><tbody><tr><td><a class="pds-link" href="https://arxiv.org/abs/2408.00714">SAM 2.1 Hiera Tiny</a><br><span class="pds-texto-suave">Meta, 2024</span></td><td>Recorta as partes</td><td>cerca de 39 milhões</td><td>78&nbsp;MB (placa) ou 62&nbsp;MB (processador)</td><td>fp16 ou int8</td></tr><tr><td><a class="pds-link" href="https://arxiv.org/abs/2308.06468">TEED</a><br><span class="pds-texto-suave">Soria e outros, 2023</span></td><td>Acha as bordas</td><td>cerca de 58 mil</td><td>0,25&nbsp;MB</td><td>fp32</td></tr></tbody></table></div>
+<p>Os dois estão em ONNX e rodam no ONNX Runtime Web 1.31.1. O SAM veio pronto, da <a class="pds-link" href="https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX">conversão da onnx-community</a>. O TEED foi convertido do PyTorch para este projeto.</p>
 <ul class="fila" style="--n:3">
-<li class="pds-cartao"><figure><img src="explica/foto.webp" width="560" height="746" alt="Foto de três flores azuis com botões verdes"><figcaption><b>A foto</b></figcaption></figure></li>
-<li class="pds-cartao"><figure><img src="explica/partes.webp" width="560" height="746" loading="lazy" alt="A mesma imagem com cada flor, botão e caule em uma cor diferente"><figcaption><b>As partes</b></figcaption></figure></li>
-<li class="pds-cartao"><figure><img src="explica/linhas.webp" width="560" height="746" loading="lazy" alt="A mesma imagem só com o contorno das flores e dos caules"><figcaption><b>As linhas</b></figcaption></figure></li></ul></section>
+<li class="pds-cartao"><figure><img src="explica/foto.webp" width="560" height="746" alt="Foto de três flores azuis coberta por uma grade regular de pontos"><figcaption><b>24 × 24 pontos</b><span class="pds-texto-suave">As perguntas feitas ao SAM.</span></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/partes.webp" width="560" height="747" loading="lazy" alt="A mesma imagem com cada flor, botão e caule em uma cor diferente"><figcaption><b>Partes</b><span class="pds-texto-suave">Máscaras do SAM, já limpas.</span></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/linhas.webp" width="560" height="747" loading="lazy" alt="A mesma imagem só com as bordas das flores e dos caules"><figcaption><b>Linhas</b><span class="pds-texto-suave">Mapa de bordas do TEED.</span></figcaption></figure></li></ul>
+<h3>SAM: uma grade de perguntas</h3>
+<p>A foto vira uma entrada de 1024 × 1024 e passa uma vez pelo codificador, que é a parte pesada. O resultado fica na memória da placa e é reaproveitado em 576 perguntas, uma para cada ponto da grade, quatro por vez. No processador são 196 perguntas, uma por vez.</p>
+<p>Cada pergunta devolve três máscaras de 256 × 256 com uma nota. Só fica a máscara que passa em tudo isto:</p>
+<pre class="pds-bloco-codigo" tabindex="0"><code>nota prevista (IoU)         &gt; 0,72
+área                        entre 0,06% e 80% da foto
+estabilidade                &gt; 0,82   // área com logit &gt; 1 ÷ área com logit &gt; -1
+repetição (IoU entre duas)  ≤ 0,70   // fica a de maior nota</code></pre>
+<h3>TEED: um mapa de bordas</h3>
+<p>A foto entra com 640 pixels no lado maior, em BGR e com a média do ImageNet subtraída. Sai um mapa com a força da borda em cada pixel, esticado entre o percentil 5 e o máximo. Ele ajuda no lápis e nas divisas entre pétalas.</p></section>
 
-<section><h2>2. Escolher as cores</h2>
-<p>As cores saem da própria foto e ficam mais vivas. Em cada parte entram também cores vizinhas, como um pouco de roxo e turquesa no azul.</p>
-<p>Na aquarela não se pinta de branco: o claro é o papel aparecendo. A página segue a mesma regra. Cada camada de tinta tira um pouco da luz do papel, então pintar por cima só escurece.</p></section>
+<section id="partes"><h2>Da máscara às partes</h2>
+<p>As máscaras do SAM se sobrepõem e perdem caules finos. Nas flores, o programa em <code>solta.js</code> completa o trabalho, com a foto em 1600 pixels no lado maior:</p>
+<ol class="etapas">
+<li>A máscara que mais toca as bordas da foto é o fundo. Se nenhuma toca mais de 55% da borda, a foto é tratada como cena.</li>
+<li>A cor do fundo é estimada em cada lugar, no espaço CIELAB. O que se afasta dela é assunto. É assim que os caules finos voltam.</li>
+<li>Um histograma de matiz com 72 faixas acha as famílias de cor, como azul e verde. Elas dizem o que é flor e o que é caule.</li>
+<li>Dentro da flor, a divisa entre pétalas é o caminho mais barato de cada reentrância do contorno até o miolo. É o algoritmo de Dijkstra, com custo menor onde o TEED viu linha.</li></ol></section>
 
-<section><h2>3. Simular a água</h2>
-<p>É isso que deixa a pintura com cara de aquarela, e não de filtro. Cada mancha passa por estas etapas:</p>
+<section id="cor"><h2>Cor como luz absorvida</h2>
+<p>O programa não mistura RGB. Cada cor vira absorbância, isto é, quanto o pigmento tira da luz que bate no papel. É a lei de Beer-Lambert:</p>
+<pre class="pds-bloco-codigo" tabindex="0"><code>A   = -ln(rgb)              // da foto para tinta
+C   = A1 + A2 + A3 + …      // as camadas só somam
+rgb = papel · exp(-C)       // de tinta para a tela</code></pre>
+<p>Daí vêm as regras da aquarela transparente, sem precisar programar cada uma. Pintar por cima só escurece, amarelo sobre azul esverdeia, e branco é papel sem tinta.</p>
+<p>Antes de pintar, a cor da foto ganha saturação e os escuros são comprimidos, como tinta com mais água. É um modelo mais simples que o de Kubelka-Munk, que também calcula a luz espalhada pelo pigmento. Por isso não há tinta opaca aqui.</p></section>
+
+<section id="agua"><h2>Água, secagem e papel</h2>
+<p>Cada mancha é um campo de absorbância com uma máscara de área molhada. Ela passa por estas funções de <code>nucleo.js</code>:</p>
 <ol class="fila" style="--n:4">
-<li class="pds-cartao"><figure><img src="explica/mancha-chapada.webp" width="560" height="420" loading="lazy" alt="Mancha lisa, metade azul e metade roxa"><figcaption><b>Tinta lisa</b><span class="pds-texto-suave">Duas cores lado a lado, sem água.</span></figcaption></figure></li>
-<li class="pds-cartao"><figure><img src="explica/mancha-agua.webp" width="560" height="420" loading="lazy" alt="As duas cores misturadas no meio da mancha"><figcaption><b>Água</b><span class="pds-texto-suave">As cores correm e se misturam.</span></figcaption></figure></li>
-<li class="pds-cartao"><figure><img src="explica/mancha-seca.webp" width="560" height="420" loading="lazy" alt="A mancha com a beirada mais escura"><figcaption><b>Secagem</b><span class="pds-texto-suave">A beirada seca primeiro e junta mais tinta.</span></figcaption></figure></li>
-<li class="pds-cartao"><figure><img src="explica/mancha-papel.webp" width="560" height="420" loading="lazy" alt="A mancha com a textura do papel"><figcaption><b>Papel</b><span class="pds-texto-suave">A tinta assenta nos vãos do papel.</span></figcaption></figure></li></ol></section>
+<li class="pds-cartao"><figure><img src="explica/mancha-chapada.webp" width="560" height="420" loading="lazy" alt="Mancha lisa, metade azul e metade roxa"><figcaption><b><code>forma</code></b><span class="pds-texto-suave">Contorno pela distância até a borda, mais ruído.</span></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/mancha-agua.webp" width="560" height="420" loading="lazy" alt="As duas cores misturadas no meio da mancha"><figcaption><b><code>corre</code> e <code>mistura</code></b><span class="pds-texto-suave">A cor é levada pela água e se difunde.</span></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/mancha-seca.webp" width="560" height="420" loading="lazy" alt="A mancha com a beirada mais escura"><figcaption><b><code>seca</code></b><span class="pds-texto-suave">O pigmento migra para a beirada.</span></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/mancha-papel.webp" width="560" height="420" loading="lazy" alt="A mancha com a textura do papel"><figcaption><b><code>textura</code></b><span class="pds-texto-suave">Relevo do papel e pigmento nos vales.</span></figcaption></figure></li></ol>
+<h3>Correr</h3>
+<p>A água segue um campo de velocidade tirado do rotacional de um ruído suave. Esse tipo de campo não tem divergência: a cor faz curvas e redemoinhos, sem se acumular nem sumir em um ponto. Depois vem um borrão gaussiano que respeita a máscara, então nada vaza para o papel seco.</p>
+<h3>Secar</h3>
+<p>É o efeito do anel de café: a beirada seca antes, puxa água do meio, e o pigmento vai junto. O programa repete de 8 a 36 vezes esta troca entre pixels vizinhos:</p>
+<pre class="pds-bloco-codigo" tabindex="0"><code>d = distância até a borda, suavizada
+f = 0,4 · exp(-d / L) · (irregularidade)      // só perto da beirada
 
-<section><h2>4. Montar o passo a passo</h2>
-<p>A pintura é feita em camadas, do claro para o escuro. O passo a passo mostra essas mesmas camadas, na ordem em que entraram. Por isso o último passo é igual à aquarela pronta.</p>
-<ol class="fila" style="--n:4">
-<li class="pds-cartao"><figure><img src="explica/passo1.webp" width="560" height="723" loading="lazy" alt="Só o desenho a lápis"><figcaption><b>Lápis</b></figcaption></figure></li>
-<li class="pds-cartao"><figure><img src="explica/passo3.webp" width="560" height="723" loading="lazy" alt="Fundo e pétalas com tinta bem clara"><figcaption><b>Cores claras</b></figcaption></figure></li>
-<li class="pds-cartao"><figure><img src="explica/passo5.webp" width="560" height="723" loading="lazy" alt="Pétalas com azul mais forte, roxo e turquesa"><figcaption><b>Cores vizinhas</b></figcaption></figure></li>
-<li class="pds-cartao"><figure><img src="explica/final.webp" width="560" height="723" loading="lazy" alt="Aquarela pronta, com sombras, caules e respingos"><figcaption><b>Pronta</b></figcaption></figure></li></ol></section>
+fluxo(i → j) = tinta(i) · [ max(d(i) - d(j), 0) · f + 0,05 ]
+tinta(i) -= fluxo(i → j)
+tinta(j) += fluxo(i → j)                      // o que sai de um entra no outro</code></pre>
+<p>O termo com <code>d</code> empurra para a beirada, e o 0,05 é a difusão. Durante a troca, a quantidade de tinta se conserva: a borda só escurece porque o meio clareia. Um alisamento no fim muda esse total em uns 3%. Nas flores, algumas gotas de água limpa repetem a conta dentro da mancha e deixam aquelas marcas de couve-flor.</p>
+<h3>Papel</h3>
+<p>O relevo soma três ruídos gaussianos de tamanhos diferentes. Ele entra duas vezes: como sombra de uma luz lateral e como expoente da tinta, de 0,6 a 1,4. Nos vales a mesma cor fica mais forte.</p></section>
 
-<section><h2>Onde tudo acontece</h2>
-<p>No seu aparelho. O site só entrega os arquivos da página e dos modelos. A foto não é enviada para lugar nenhum, e não existe servidor pintando do outro lado.</p>
-<p>Na primeira vez são cerca de 107&nbsp;MB para baixar. Depois o navegador costuma guardar esses arquivos. A pintura leva de meio minuto a pouco mais de um minuto em um computador com placa de vídeo, e demora mais sem ela.</p></section>
+<section id="passos"><h2>De onde vem o passo a passo</h2>
+<p>Cada camada fica guardada separada. Como a pintura é uma soma, e soma não depende da ordem, dá para mostrar as camadas na ordem boa de pintar: lápis, fundo, claros, médios, escuros e detalhes.</p>
+<p>Nas pétalas a água já misturou tudo. O programa desfaz a mistura resolvendo, em cada pixel, quanto há da cor principal e quanto há da cor vizinha. As camadas abaixo, somadas, voltam a dar a flor:</p>
+<ol class="fila" style="--n:5">
+<li class="pds-cartao"><figure><img src="explica/camada1.webp" width="420" height="433" loading="lazy" alt="Azul muito claro na flor toda, com amarelo no miolo"><figcaption><b>Base clara</b></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/camada2.webp" width="420" height="433" loading="lazy" alt="Azul médio em algumas pétalas"><figcaption><b>Mais azul</b></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/camada3.webp" width="420" height="433" loading="lazy" alt="Manchas de roxo e turquesa"><figcaption><b>Vizinhas</b></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/camada4.webp" width="420" height="433" loading="lazy" alt="Poucas pinceladas de azul escuro"><figcaption><b>Sombras</b></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/camada-soma.webp" width="420" height="433" loading="lazy" alt="A flor completa, com lápis"><figcaption><b>A soma</b></figcaption></figure></li></ol></section>
 
-<section><h2>Onde ela erra</h2>
-<p>Fotos com um assunto claro e fundo liso ficam melhores. Com muito detalhe pequeno, como folhas e janelas, o desenho a lápis pode ficar carregado. Em retratos, o rosto pode perder a semelhança.</p>
-<p>O tipo da foto também é um palpite. Se ele estiver errado, troque em “Tipo de foto”.</p></section>
+<section id="cenas"><h2>Cenas e retratos</h2>
+<p>Sem fundo liso, quem pinta é <code>cena.js</code>, com outro método:</p>
+<ol class="etapas">
+<li><b>Regiões.</b> O que o SAM não cobriu é dividido por k-means em 7 cores. Depois, regiões vizinhas são unidas aos pares, da mais parecida para a menos, até a diferença passar de um limite.</li>
+<li><b>Casos especiais.</b> Um horizonte quase reto separa céu e mar. Galhos com céu no meio são separados por um limiar de Otsu, e o céu é pintado inteiro por trás deles.</li>
+<li><b>Primeira camada.</b> Cada região é uma poça, da maior para a menor.</li>
+<li><b>Três camadas no seco.</b> Cada uma calcula o que falta, <code>max(alvo - pintado, 0)</code>, e pinta só ali, com pincel cada vez menor.</li>
+<li><b>Foco.</b> Onde a foto é nítida, a borda fica seca e entra traço de caneta. Onde é borrada, a tinta se dissolve.</li></ol>
+<p>Retratos usam o mesmo código com pincéis menores. No automático, um assunto que ocupa mais de 40% da borda de baixo é tratado como pessoa.</p></section>
 
-<section><h2>Feito com</h2>
+<section id="tempo"><h2>Quanto demora</h2>
+<p>Medido com a flor de exemplo, em um notebook com placa RTX 3050 e os modelos já guardados:</p>
+<div class="pds-tabela-rolagem" role="region" aria-label="Tempo de cada etapa" tabindex="0"><table class="pds-tabela"><thead><tr><th scope="col">Etapa</th><th scope="col">Tempo</th><th scope="col">Onde</th></tr></thead><tbody><tr><td>Abrir os modelos</td><td>1,8 s</td><td>Disco e placa</td></tr><tr><td>TEED</td><td>0,6 s</td><td>Processador</td></tr><tr><td>SAM, 576 pontos</td><td>6,8 s</td><td>Placa</td></tr><tr><td>Pintura e passo a passo</td><td>18,5 s</td><td>Processador</td></tr><tr><td><b>Total</b></td><td><b>27,7 s</b></td><td></td></tr></tbody></table></div>
+<p>Varia bastante: em outras rodadas a mesma flor levou de 42 a 57 segundos, e cenas chegaram a 77. Sem placa de vídeo, a leitura da foto pode levar alguns minutos. O WebAssembly usa uma linha de execução só, porque usar várias exige cabeçalhos HTTP que o GitHub Pages não deixa configurar.</p>
+<p>As manchas vêm de um gerador de números com semente fixa. A mesma foto, no mesmo aparelho, dá a mesma aquarela. “Pintar outra variação” troca a semente e pula os modelos, porque a leitura da foto já está na memória.</p></section>
+
+<section id="limites"><h2>Onde ela erra</h2>
+<ul class="etapas">
+<li><b>Detalhe pequeno.</b> A máscara do SAM tem 256 × 256. Folhas e janelas miúdas somem ou se juntam, e o lápis pode ficar carregado.</li>
+<li><b>Rostos.</b> O programa não sabe o que é um olho ou uma boca. Ele só vê regiões de cor, então a semelhança pode se perder.</li>
+<li><b>Pouco contraste.</b> Assunto da cor do fundo confunde a separação.</li>
+<li><b>Tipo da foto.</b> Flor, cena ou retrato é decidido por regras simples. Se errar, troque em “Tipo de foto”.</li>
+<li><b>Água simplificada.</b> A secagem é uma aproximação feita para parecer certa. Não é uma simulação física completa de fluido.</li></ul></section>
+
+<section id="fontes"><h2>Código e fontes</h2>
+<p>O código da pintura não passa por compilação: o que o navegador roda é o mesmo que está no repositório. Dá para ler <a class="pds-link" href="trabalho.js">trabalho.js</a>, <a class="pds-link" href="nucleo.js">nucleo.js</a>, <a class="pds-link" href="solta.js">solta.js</a>, <a class="pds-link" href="cena.js">cena.js</a> e <a class="pds-link" href="linhas.js">linhas.js</a>.</p>
 <ul class="pds-lista">
 <li><a href="https://github.com/facebookresearch/sam2"><b>SAM 2.1</b><span class="pds-texto-suave">separa as partes</span><span class="pds-lista__guia"></span><b>Apache 2.0</b></a></li>
 <li><a href="https://github.com/xavysp/TEED"><b>TEED</b><span class="pds-texto-suave">acha as linhas</span><span class="pds-lista__guia"></span><b>MIT</b></a></li>
-<li><a href="https://github.com/microsoft/onnxruntime"><b>ONNX Runtime</b><span class="pds-texto-suave">roda os modelos no navegador</span><span class="pds-lista__guia"></span><b>MIT</b></a></li>
-<li><a href="https://aliceoq.github.io/design-system/"><b>Pôr do sol</b><span class="pds-texto-suave">o visual da página</span><span class="pds-lista__guia"></span></a></li></ul></section>
+<li><a href="https://github.com/microsoft/onnxruntime"><b>ONNX Runtime Web</b><span class="pds-texto-suave">roda os modelos</span><span class="pds-lista__guia"></span><b>MIT</b></a></li>
+<li><a href="https://aliceoq.github.io/design-system/"><b>Pôr do sol</b><span class="pds-texto-suave">o visual da página</span><span class="pds-lista__guia"></span></a></li></ul>
+<p>Para ir além: <a class="pds-link" href="https://grail.cs.washington.edu/projects/watercolor/">Computer-Generated Watercolor</a> (Curtis e outros, 1997) simula o fluido de verdade, e <a class="pds-link" href="https://doi.org/10.1038/39827">este artigo da Nature</a> (Deegan e outros, 1997) explica o anel de café.</p></section>
 </main>
 <footer><a class="pds-botao" href="./">Pintar uma foto</a></footer>
 </div></body></html>
