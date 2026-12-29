@@ -5,10 +5,9 @@
 <link rel="stylesheet" href="estilo/por-do-sol.css"><link rel="stylesheet" href="estilo/papel.css">
 <style>
 [hidden]{display:none!important}
-.capa{--alto:clamp(37.5rem,100svh,56rem);--nome:calc(var(--largura)*.2187);position:relative;height:var(--alto)}
-.capa h1{position:absolute;inset:auto 0 44px;margin:0}.capa h1 img{display:block;width:100%;height:auto}
-.capa .flor{position:absolute;right:3%;bottom:calc(44px + var(--nome)*.92);width:auto;height:min(var(--alto) - 90px - var(--nome)*.92,48vw)}
-.dizer{position:relative;max-width:27rem;padding-top:clamp(1rem,7svh,4rem)}.dizer p{font-size:clamp(1.35rem,1.1rem + .9vw,1.8rem);line-height:1.35;margin:0 0 1.7rem;text-wrap:balance}
+.capa{display:flex;flex-direction:column;padding-bottom:clamp(2rem,9svh,5rem)}
+.capa h1{margin:clamp(1rem,5svh,3rem) 0 0}.capa h1 img{display:block;width:78%;height:auto}
+.dizer{position:relative;max-width:27rem;padding-top:clamp(1.5rem,5svh,3rem)}.dizer p{font-size:clamp(1.35rem,1.1rem + .9vw,1.8rem);line-height:1.35;margin:0 0 1.7rem;text-wrap:balance}
 .acoes{display:flex;flex-wrap:wrap;gap:var(--pds-esp-3) var(--pds-esp-6);align-items:center}
 section{scroll-margin-top:0}
 .pede{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--pds-esp-6) 7vw;align-content:center;min-height:min(100svh,56rem);padding:var(--pds-esp-7) 0;border:0}
@@ -37,7 +36,7 @@ canvas{display:block;filter:brightness(1.045);mix-blend-mode:multiply}
 #guardadas .ver{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}#guardadas img{display:block;width:100%;height:19rem;object-fit:contain;object-position:0 50%;filter:brightness(1.045);mix-blend-mode:multiply}#guardadas b{display:block;margin-top:var(--pds-esp-3)}.ver:hover b{color:var(--pds-destaque)}.ver:disabled{cursor:default}
 footer{margin-top:var(--pds-esp-8)}
 @media(max-width:62rem){.tipos{grid-template-columns:minmax(0,1fr);gap:var(--pds-esp-3)}.tipos legend{margin-bottom:var(--pds-esp-3)}.tipos label{min-height:6.4rem}.tipos img{width:6.2rem;height:5.8rem}}
-@media(max-width:46rem){.capa{--alto:auto;display:flex;flex-direction:column;min-height:min(100svh,54rem)}.capa .menu{padding-top:8px}.capa h1{position:static;margin-top:var(--pds-esp-3)}.dizer{padding-top:var(--pds-esp-5)}.capa .flor{position:static;height:auto;width:min(76vw,21rem);margin:var(--pds-esp-5) auto 0}
+@media(max-width:46rem){.capa{padding-bottom:var(--pds-esp-4)}.capa h1{margin-top:var(--pds-esp-3)}.capa .menu{padding-top:8px}.dizer{padding-top:var(--pds-esp-5)}.capa h1 img{width:88%}
 .pede{grid-template-columns:minmax(0,1fr);min-height:0}.vazia{min-height:18rem}.tem img{max-height:18rem}.vai .pds-botao{width:100%}
 #obra{grid-template-columns:minmax(0,1fr);min-height:0;gap:var(--pds-esp-4)}#obra figure{order:-1}#tela{max-height:none}
 #lista li{display:block;position:relative;margin-top:var(--pds-esp-6)}#lista .cab{display:flex;gap:var(--pds-esp-1)}#lista .cab b{font-size:4rem;margin-right:var(--pds-esp-3)}#petalas{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-5) var(--pds-esp-4)}#guardadas{gap:var(--pds-esp-3)}#guardadas img{height:9.5rem}#guardadas .ver{font-size:var(--pds-tam-pp);line-height:1.4}#guardadas .pds-botao{font-size:var(--pds-tam-pp)}#petalas .cab i{width:1.9rem}}
@@ -45,8 +44,7 @@ footer{margin-top:var(--pds-esp-8)}
 <header class="capa"><nav class="menu" aria-label="Principal"><button id="veultimas" type="button" hidden>Suas últimas pinturas</button><a href="como-funciona.html">Como funciona</a></nav>
 <h1><img src="visual/camadas.webp" width="1326" height="290" alt="Camadas"></h1>
 <div class="dizer"><p>Escolha uma foto e veja como <span style="white-space:nowrap">pintá-la</span> em aquarela, passo a passo.</p>
-<div class="acoes"><button class="pds-botao" id="desce" type="button">Escolher foto</button><button class="pds-botao pds-botao--contorno" id="exemplo" type="button">Usar a flor de exemplo</button></div></div>
-<img class="flor" src="visual/flor.webp" width="800" height="1033" alt="Três flores azuis pintadas em aquarela"></header>
+<div class="acoes"><button class="pds-botao" id="desce" type="button">Escolher foto</button><button class="pds-botao pds-botao--contorno" id="exemplo" type="button">Usar a flor de exemplo</button></div></div></header>
 <main>
 <section class="pede" id="pede" aria-label="Sua foto e o tipo dela">
 <div><h2>Sua foto</h2>

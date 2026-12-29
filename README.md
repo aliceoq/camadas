@@ -33,7 +33,7 @@ Depois abra http://localhost:8124/camadas/
 | `modelos/` | modelos que acham as partes e as linhas |
 | `motor/` | programa que roda os modelos no navegador |
 | `estilo/` | cópia do [design system Pôr do sol](https://aliceoq.github.io/design-system/) e `papel.css`, com o visual de papel deste site |
-| `visual/` | papel, nome e desenhos em aquarela, feitos com o `nucleo.js`; a flor da capa é a de exemplo |
+| `visual/` | papel, nome e desenhos em aquarela, feitos com o `nucleo.js` |
 
 ## Opções no endereço
 
