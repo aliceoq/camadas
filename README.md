@@ -22,6 +22,7 @@ Depois abra http://localhost:8124/camadas/
 | `index.html` | a página que pinta |
 | `como-funciona.html` | a página que explica |
 | `trabalho.js` | roda os modelos e chama a pintura, sem travar a tela |
+| `guardado.js` | guarda as três últimas pinturas no aparelho |
 | `solta.js` | pinta flores com fundo liso |
 | `cena.js` | pinta paisagens, casas e retratos |
 | `nucleo.js` | água, tinta e textura do papel |
