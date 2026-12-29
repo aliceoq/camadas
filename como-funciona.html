@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-acao="pessego" data-fundo="canto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Como funciona · Camadas</title>
+<html lang="pt-BR" data-tema="claro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Como funciona · Camadas</title>
 <meta name="description" content="Como o Camadas transforma uma foto em aquarela: os modelos SAM 2.1 e TEED no navegador, WebGPU e a simulação de água e pigmento."><link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Bagel+Fat+One&display=swap">
-<link rel="stylesheet" href="estilo/por-do-sol.css"><link rel="stylesheet" href="estilo/estampa-estrelas.css">
+<link rel="stylesheet" href="estilo/por-do-sol.css"><link rel="stylesheet" href="estilo/papel.css">
 <style>
-header{padding:var(--pds-esp-7) 0 var(--pds-esp-6)}header p{max-width:30rem;margin:2.2rem 0 0}
+.pds-folha{max-width:70rem;margin-inline:auto;padding-inline:1.5rem}.menu{justify-content:space-between;align-items:center}.marca img{display:block;width:9.5rem;height:auto}h1{margin:0}h1 img{display:block;width:min(100%,33rem);height:auto}
+header{padding:var(--pds-esp-7) 0 var(--pds-esp-6)}header p{max-width:34rem;margin:2rem 0 0;font-size:var(--pds-tam-g)}
 section{margin-top:var(--pds-esp-8);scroll-margin-top:var(--pds-esp-5)}section>p,.etapas{max-width:42rem}section>p:last-child{margin-bottom:0}h3{margin:var(--pds-esp-6) 0 var(--pds-esp-2)}
 section>:is(.pds-tabela-rolagem,.pds-bloco-codigo){max-width:52rem;margin:var(--pds-esp-5) 0}.pds-tabela td{vertical-align:top}
 .indice{display:flex;flex-wrap:wrap;gap:var(--pds-esp-3) var(--pds-esp-5);max-width:42rem;margin:0;padding:0;list-style:none}
 .etapas{margin:var(--pds-esp-4) 0;padding-left:1.4em}.etapas li{margin-bottom:var(--pds-esp-3)}.etapas li::marker{color:var(--pds-destaque);font-weight:700}
-.fila{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--pds-esp-4);margin:var(--pds-esp-5) 0 0;padding:0;list-style:none}.fila .pds-cartao{padding:var(--pds-esp-4)}
+.fila{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--pds-esp-4);margin:var(--pds-esp-5) 0 0;padding:0;list-style:none}
 figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:var(--pds-raio-p)}figcaption{margin-top:var(--pds-esp-3)}figcaption b{display:block}
 .pds-lista{max-width:46rem;margin:var(--pds-esp-5) 0}
 footer{margin:var(--pds-esp-8) 0}
-@media(max-width:46rem){header{padding-top:var(--pds-esp-5)}section{margin-top:var(--pds-esp-7)}.fila{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-3)}.fila .pds-cartao{padding:var(--pds-esp-3);border-radius:18px}.pds-bloco-codigo{font-size:.75rem;padding:var(--pds-esp-4)}}
+@media(max-width:46rem){header{padding-top:var(--pds-esp-5)}section{margin-top:var(--pds-esp-7)}.fila{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-3)}.pds-bloco-codigo{font-size:.75rem;padding:var(--pds-esp-4)}}
 </style></head><body><div class="pds-folha">
-<nav class="pds-nav" aria-label="Principal"><ul class="pds-nav__links"><li><a class="pds-nav__link" href="./">Pintar</a></li><li><a class="pds-nav__link" href="como-funciona.html" aria-current="page">Como funciona</a></li></ul></nav>
-<header><h1 class="pds-nome">Como funciona</h1>
+<nav class="menu" aria-label="Principal"><a class="marca" href="./"><img src="visual/camadas.webp" width="1326" height="290" alt="Camadas"></a><a href="./#pede">Pintar uma foto</a></nav>
+<header><h1><img src="visual/como-funciona.webp" width="947" height="449" alt="Como funciona"></h1>
 <p class="pds-texto-suave">Dois modelos de visão leem a foto. Depois, uma simulação de água e pigmento em JavaScript pinta. Tudo roda no seu navegador.</p></header>
 <main>
 <nav aria-label="Nesta página"><ul class="indice"><li><a class="pds-link" href="#maquina">Na sua máquina</a></li><li><a class="pds-link" href="#modelos">Modelos</a></li><li><a class="pds-link" href="#partes">Da máscara às partes</a></li><li><a class="pds-link" href="#cor">Cor</a></li><li><a class="pds-link" href="#agua">Água</a></li><li><a class="pds-link" href="#passos">Passo a passo</a></li><li><a class="pds-link" href="#cenas">Cenas e retratos</a></li><li><a class="pds-link" href="#tempo">Tempo</a></li><li><a class="pds-link" href="#limites">Limites</a></li><li><a class="pds-link" href="#fontes">Fontes</a></li></ul></nav>
@@ -107,7 +108,7 @@ tinta(j) += fluxo(i → j)                      // o que sai de um entra no outr
 <li><b>Primeira camada.</b> Cada região é uma poça, da maior para a menor.</li>
 <li><b>Três camadas no seco.</b> Cada uma calcula o que falta, <code>max(alvo - pintado, 0)</code>, e pinta só ali, com pincel cada vez menor.</li>
 <li><b>Foco.</b> Onde a foto é nítida, a borda fica seca e entra traço de caneta. Onde é borrada, a tinta se dissolve.</li></ol>
-<p>Retratos usam o mesmo código com pincéis menores. No automático, um assunto que ocupa mais de 40% da borda de baixo é tratado como pessoa.</p></section>
+<p>Retratos usam o mesmo código com pincéis menores. Quem diz que é uma pessoa é você, no formulário.</p></section>
 
 <section id="tempo"><h2>Quanto demora</h2>
 <p>Medido com a flor de exemplo, em um notebook com placa RTX 3050 e os modelos já guardados:</p>
@@ -120,7 +121,7 @@ tinta(j) += fluxo(i → j)                      // o que sai de um entra no outr
 <li><b>Detalhe pequeno.</b> A máscara do SAM tem 256 × 256. Folhas e janelas miúdas somem ou se juntam, e o lápis pode ficar carregado.</li>
 <li><b>Rostos.</b> O programa não sabe o que é um olho ou uma boca. Ele só vê regiões de cor, então a semelhança pode se perder.</li>
 <li><b>Pouco contraste.</b> Assunto da cor do fundo confunde a separação.</li>
-<li><b>Tipo da foto.</b> Flor, cena ou retrato é decidido por regras simples. Se errar, troque em “Tipo de foto”.</li>
+<li><b>Tipo da foto.</b> Quem escolhe é você. “Paisagem, rua ou jardim” e “Personagem ou objeto” usam hoje o mesmo jeito de pintar.</li>
 <li><b>Água simplificada.</b> A secagem é uma aproximação feita para parecer certa. Não é uma simulação física completa de fluido.</li></ul></section>
 
 <section id="fontes"><h2>Código e fontes</h2>
@@ -129,7 +130,7 @@ tinta(j) += fluxo(i → j)                      // o que sai de um entra no outr
 <li><a href="https://github.com/facebookresearch/sam2"><b>SAM 2.1</b><span class="pds-texto-suave">separa as partes</span><span class="pds-lista__guia"></span><b>Apache 2.0</b></a></li>
 <li><a href="https://github.com/xavysp/TEED"><b>TEED</b><span class="pds-texto-suave">acha as linhas</span><span class="pds-lista__guia"></span><b>MIT</b></a></li>
 <li><a href="https://github.com/microsoft/onnxruntime"><b>ONNX Runtime Web</b><span class="pds-texto-suave">roda os modelos</span><span class="pds-lista__guia"></span><b>MIT</b></a></li>
-<li><a href="https://aliceoq.github.io/design-system/"><b>Pôr do sol</b><span class="pds-texto-suave">o visual da página</span><span class="pds-lista__guia"></span></a></li></ul>
+<li><a href="https://aliceoq.github.io/design-system/"><b>Pôr do sol</b><span class="pds-texto-suave">a base do visual</span><span class="pds-lista__guia"></span></a></li></ul>
 <p>Para ir além: <a class="pds-link" href="https://grail.cs.washington.edu/projects/watercolor/">Computer-Generated Watercolor</a> (Curtis e outros, 1997) simula o fluido de verdade, e <a class="pds-link" href="https://doi.org/10.1038/39827">este artigo da Nature</a> (Deegan e outros, 1997) explica o anel de café.</p></section>
 </main>
 <footer><a class="pds-botao" href="./">Pintar uma foto</a></footer>

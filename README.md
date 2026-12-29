@@ -28,7 +28,8 @@ Depois abra http://localhost:8124/camadas/
 | `linhas.js` | transforma as linhas da foto em traços de lápis |
 | `modelos/` | modelos que acham as partes e as linhas |
 | `motor/` | programa que roda os modelos no navegador |
-| `estilo/` | cópia do [design system Pôr do sol](https://aliceoq.github.io/design-system/), com a estampa de estrelas |
+| `estilo/` | cópia do [design system Pôr do sol](https://aliceoq.github.io/design-system/) e `papel.css`, com o visual de papel deste site |
+| `visual/` | papel, nome e desenhos em aquarela, feitos com o `nucleo.js` e com a flor de exemplo |
 
 ## Opções no endereço
 

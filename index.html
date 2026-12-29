@@ -1,70 +1,107 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-acao="pessego" data-fundo="canto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camadas · sua foto em aquarela</title>
+<html lang="pt-BR" data-tema="claro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camadas · sua foto em aquarela</title>
 <meta name="description" content="Transforme uma foto em aquarela e veja o passo a passo para pintar. Tudo acontece no seu navegador."><link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Bagel+Fat+One&display=swap">
-<link rel="stylesheet" href="estilo/por-do-sol.css"><link rel="stylesheet" href="estilo/estampa-estrelas.css">
+<link rel="stylesheet" href="estilo/por-do-sol.css"><link rel="stylesheet" href="estilo/papel.css">
 <style>
 [hidden]{display:none!important}
-header{padding:var(--pds-esp-7) 0 var(--pds-esp-7)}header p{max-width:30rem}.abre{margin:2.2rem 0 1.8rem}
-.acoes{display:flex;flex-wrap:wrap;gap:var(--pds-esp-3)}header .pds-ajuda{margin:var(--pds-esp-4) 0 0}
-section{margin-top:var(--pds-esp-7);scroll-margin-top:var(--pds-esp-5)}section>p{max-width:38rem;margin-bottom:var(--pds-esp-5)}
-#obra{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:var(--pds-esp-5);align-items:start}
-.lado{display:grid;gap:var(--pds-esp-5)}.lado .acoes{display:grid}.lado p{margin:0}#barra{margin-top:var(--pds-esp-2)}
-#foto{display:block;max-width:100%;max-height:18rem;border-radius:var(--pds-raio-p)}
-canvas{display:block;border-radius:var(--pds-raio-p)}#tela{margin:0 auto;max-width:100%;max-height:calc(100vh - 11rem);cursor:default}
-figure{margin:0;position:relative}#espera{position:absolute;inset:0;margin:auto;font-size:2rem}#ir{justify-content:center;flex-wrap:wrap;margin-top:var(--pds-esp-2)}
-.grade{display:grid;gap:var(--pds-esp-4);margin:0 0 var(--pds-esp-5);padding:0;list-style:none}#lista{grid-template-columns:repeat(3,minmax(0,1fr))}#petalas{grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr))}
-.grade canvas{width:100%}.grade .pds-cartao{width:100%;padding:var(--pds-esp-4)}#petalas canvas+canvas{margin-top:var(--pds-esp-3)}
-button.pds-cartao{font:inherit;text-align:left;cursor:pointer;transition:border-color var(--pds-transicao)}button.pds-cartao:hover{border-color:var(--pds-destaque)}button.pds-cartao:focus-visible{border-radius:var(--pds-raio)}
-.cab{display:flex;align-items:center;gap:var(--pds-esp-2);min-height:1.75rem;margin-bottom:var(--pds-esp-3)}.cab b{margin-right:var(--pds-esp-1);font-size:var(--pds-tam-g)}.cab i{width:1.4rem;height:1.4rem;border-radius:50%;border:2px solid var(--pds-borda)}
-footer{margin:var(--pds-esp-8) 0 var(--pds-esp-8)}
-@media(max-width:46rem){header{padding-top:var(--pds-esp-5)}#obra{grid-template-columns:minmax(0,1fr)}#obra figure{order:-1}#tela{max-height:none}#foto{max-height:9rem}#lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-3)}#petalas{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-3)}.grade .pds-cartao{padding:var(--pds-esp-3);border-radius:18px}.cab{gap:var(--pds-esp-1)}.cab i{width:1.1rem;height:1.1rem}}
+.capa{--alto:clamp(37.5rem,100svh,56rem);--nome:calc(var(--largura)*.2187);position:relative;height:var(--alto)}
+.capa h1{position:absolute;inset:auto 0 44px;margin:0}.capa h1 img{display:block;width:100%;height:auto}
+.capa .flor{position:absolute;right:3%;bottom:calc(44px + var(--nome)*.92);width:auto;height:min(var(--alto) - 90px - var(--nome)*.92,48vw)}
+.dizer{position:relative;max-width:27rem;padding-top:clamp(1rem,7svh,4rem)}.dizer p{font-size:clamp(1.35rem,1.1rem + .9vw,1.8rem);line-height:1.35;margin:0 0 1.7rem;text-wrap:balance}
+.acoes{display:flex;flex-wrap:wrap;gap:var(--pds-esp-3) var(--pds-esp-6);align-items:center}
+section{scroll-margin-top:0}
+.pede{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--pds-esp-6) 7vw;align-content:center;min-height:min(100svh,56rem);padding:var(--pds-esp-7) 0;border:0}
+.vazia{display:grid;place-content:center;justify-items:center;gap:var(--pds-esp-3);min-height:26rem;padding:var(--pds-esp-6);background:url(visual/folha.webp) center/100% 100% no-repeat;text-align:center}.vazia.solta{filter:saturate(2.2)}
+.tem img{display:block;max-width:min(100%,21rem);max-height:26rem;margin-bottom:var(--pds-esp-4);transform:rotate(-1.2deg);box-shadow:0 1px 3px #2a1a3e40}
+.pede .pds-ajuda{display:block;max-width:24rem;margin:var(--pds-esp-4) 0 0}
+.tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-6);margin:0;padding:0;border:0}.tipos legend{padding:0;margin-bottom:1.6rem;font:700 clamp(1.65rem,1.3rem + 1.4vw,2.2rem)/1.15 var(--pds-fonte);letter-spacing:-.01em}
+.tipos label{display:grid;grid-template:1fr auto auto 1fr/auto auto minmax(0,1fr);column-gap:.65rem;min-height:8.2rem;cursor:pointer}
+.tipos img{grid-row:1/5;width:8.2rem;height:7.6rem;object-fit:contain;margin-right:.4rem;align-self:center}
+.tipos input{grid-row:2;appearance:none;width:22px;height:22px;margin:2px 0 0;border:2px solid var(--pds-texto);border-radius:50%;background:#fff;cursor:pointer}.tipos input:checked{background:var(--pds-texto);box-shadow:inset 0 0 0 4px #fff}
+.tipos b{grid-row:2;justify-self:start;padding-bottom:9px;font-size:1.18rem;line-height:1.25}.tipos :checked+b{background:url(visual/risco.webp) 0 100%/100% 8px no-repeat}.tipos label:hover b{color:var(--pds-destaque)}
+.tipos span{grid-area:3/3;font-size:var(--pds-tam-p);line-height:1.45;color:var(--pds-texto-suave)}
+.vai{display:flex;flex-wrap:wrap;gap:var(--pds-esp-3) var(--pds-esp-5);align-items:center;margin-top:2.6rem}.vai .pds-botao{--pds-lado:2.5rem;min-height:60px;font-size:1.18rem}
+@media(forced-colors:active){.tipos input{appearance:auto}}
+canvas{display:block;filter:brightness(1.045);mix-blend-mode:multiply}
+#obra{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:var(--pds-esp-6);align-items:center;min-height:min(100svh,56rem);padding:var(--pds-esp-6) 0}
+.lado{display:grid;gap:var(--pds-esp-5)}.lado .acoes{display:grid;justify-items:start}.lado p{margin:0}#estado{font-size:var(--pds-tam-g)}#barra{margin-top:var(--pds-esp-3)}
+#tela{margin:0 auto;max-width:100%;max-height:calc(100svh - 7rem)}figure{margin:0;position:relative}#espera{position:absolute;inset:0;margin:auto;font-size:2rem}#ir{justify-content:center;flex-wrap:wrap}
+#passos,#deperto{padding-top:var(--pds-esp-8)}#passos>p,#deperto>p{max-width:38rem}
+.cab{display:flex;align-items:center;gap:var(--pds-esp-1)}.cab b{font:400 2rem/1 var(--pds-fonte-nome);margin-right:var(--pds-esp-2)}.cab i{width:2.6rem;aspect-ratio:10/9;-webkit-mask:url(visual/mancha.webp) center/contain no-repeat;mask:url(visual/mancha.webp) center/contain no-repeat}
+#lista,#petalas{margin:0 0 var(--pds-esp-6);padding:0;list-style:none}
+#lista li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,35rem) minmax(0,1fr);gap:var(--pds-esp-5);align-items:center;margin-top:var(--pds-esp-5)}#lista canvas{grid-area:1/2;width:auto;height:auto;max-width:100%;max-height:88svh;margin:0 auto}
+#lista .cab{grid-area:1/1;display:grid;grid-template-columns:repeat(3,auto);justify-content:start}#lista li:nth-child(even) .cab{grid-column:3}#lista .cab b{grid-column:1/-1;font-size:clamp(5rem,10vw,9.4rem)}#lista .cab i{width:clamp(3rem,5vw,5.2rem)}
+#petalas{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:var(--pds-esp-6) var(--pds-esp-5)}#petalas canvas{width:100%}#petalas .cab{min-height:3rem}
+footer{margin-top:var(--pds-esp-8)}
+@media(max-width:62rem){.tipos{grid-template-columns:minmax(0,1fr);gap:var(--pds-esp-3)}.tipos legend{margin-bottom:var(--pds-esp-3)}.tipos label{min-height:6.4rem}.tipos img{width:6.2rem;height:5.8rem}}
+@media(max-width:46rem){.capa{--alto:auto;display:flex;flex-direction:column;min-height:min(100svh,54rem)}.capa .menu{padding-top:8px}.capa h1{position:static;margin-top:var(--pds-esp-3)}.dizer{padding-top:var(--pds-esp-5)}.capa .flor{position:static;height:auto;width:min(76vw,21rem);margin:var(--pds-esp-5) auto 0}
+.pede{grid-template-columns:minmax(0,1fr);min-height:0}.vazia{min-height:18rem}.tem img{max-height:18rem}.vai .pds-botao{width:100%}
+#obra{grid-template-columns:minmax(0,1fr);min-height:0;gap:var(--pds-esp-4)}#obra figure{order:-1}#tela{max-height:none}
+#lista li{display:block;position:relative;margin-top:var(--pds-esp-6)}#lista .cab{display:flex;gap:var(--pds-esp-1)}#lista .cab b{font-size:4rem;margin-right:var(--pds-esp-3)}#petalas{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-5) var(--pds-esp-4)}#petalas .cab i{width:1.9rem}}
 </style></head><body><div class="pds-folha">
-<nav class="pds-nav" aria-label="Principal"><ul class="pds-nav__links"><li><a class="pds-nav__link" href="./" aria-current="page">Pintar</a></li><li><a class="pds-nav__link" href="como-funciona.html">Como funciona</a></li></ul></nav>
-<header><h1 class="pds-nome">Camadas</h1>
-<p class="abre pds-texto-suave">Sua foto em aquarela, camada por camada. Escolha uma flor, paisagem, casas ou uma pessoa e veja o passo a passo para pintar.</p>
-<div class="acoes"><button class="pds-botao" id="escolhe" type="button">Escolher foto</button><button class="pds-botao pds-botao--contorno" id="exemplo" type="button">Usar a flor de exemplo</button></div><input type="file" id="arquivo" accept="image/*" hidden>
-<p class="pds-ajuda">A foto não sai do seu aparelho. Na primeira vez, a página baixa cerca de 107&nbsp;MB para conseguir pintar.</p></header>
+<header class="capa"><nav class="menu" aria-label="Principal"><a href="como-funciona.html">Como funciona</a></nav>
+<h1><img src="visual/camadas.webp" width="1326" height="290" alt="Camadas"></h1>
+<div class="dizer"><p>Escolha uma foto e veja como <span style="white-space:nowrap">pintá-la</span> em aquarela, passo a passo.</p>
+<div class="acoes"><button class="pds-botao" id="desce" type="button">Escolher foto</button><button class="pds-botao pds-botao--contorno" id="exemplo" type="button">Usar a flor de exemplo</button></div></div>
+<img class="flor" src="visual/flor.webp" width="800" height="1033" alt="Três flores azuis pintadas em aquarela"></header>
 <main>
-<div class="pds-alerta pds-alerta--erro" id="erro" role="alert" hidden><strong class="pds-alerta__titulo">Não deu certo</strong><p id="porque"></p></div>
-<section id="obra" aria-label="Sua aquarela" hidden>
-<div class="lado"><div><p id="estado" role="status"></p><progress class="pds-progresso" data-pintura="fundo" id="barra" max="1" value="0" aria-label="Andamento da pintura" hidden></progress></div>
-<img id="foto" alt="Foto escolhida">
-<div class="acoes" id="depois" hidden><button class="pds-botao" id="baixa" type="button">Baixar aquarela</button><button class="pds-botao pds-botao--contorno" id="outra" type="button">Pintar outra variação</button></div>
-<div class="pds-campo"><label class="pds-rotulo" for="modo">Tipo de foto</label><select class="pds-entrada" id="modo" aria-describedby="modo-ajuda"><option value="auto">Automático</option><option value="flor">Flor com fundo liso</option><option value="cena">Paisagem ou casas</option><option value="retrato">Retrato</option></select><span class="pds-ajuda" id="modo-ajuda">Se a página não acertou, troque aqui e ela pinta de novo.</span></div></div>
-<figure class="pds-cartao"><canvas id="tela" role="img" aria-label="Aquarela"></canvas><span class="pds-carregando" id="espera" aria-hidden="true"></span><div class="pds-passos" id="ir" role="group" aria-label="Passos da pintura" hidden></div></figure>
+<section class="pede" id="pede" aria-label="Sua foto e o tipo dela">
+<div><h2>Sua foto</h2>
+<div class="vazia" id="vazia"><button class="pds-botao" id="escolhe" type="button">Escolher do aparelho</button><span class="pds-texto-suave">ou solte a foto aqui</span></div>
+<div class="tem" id="tem" hidden><img id="foto" alt="Foto escolhida"><button class="pds-botao pds-botao--contorno" id="troca" type="button">Trocar a foto</button></div>
+<input type="file" id="arquivo" accept="image/*" hidden>
+<p class="pds-ajuda">A foto não sai do seu aparelho. Na primeira vez, a página baixa cerca de 107&nbsp;MB para conseguir pintar.</p></div>
+<div><fieldset class="tipos" id="tipos"><legend>O que tem na foto?</legend>
+<label><img src="visual/tipo-flor.webp" alt=""><input type="radio" name="tipo" value="flor" data-modo="flor"><b>Flor</b><span>Uma flor sozinha, com fundo liso.</span></label>
+<label><img src="visual/tipo-cena.webp" alt=""><input type="radio" name="tipo" value="cena" data-modo="cena"><b>Paisagem, rua ou jardim</b><span>Lugares, casas e flores no meio das folhas.</span></label>
+<label><img src="visual/tipo-objeto.webp" alt=""><input type="radio" name="tipo" value="objeto" data-modo="cena"><b>Personagem ou objeto</b><span>Um desenho, boneco ou coisa sozinha.</span></label>
+<label><img src="visual/tipo-pessoa.webp" alt=""><input type="radio" name="tipo" value="pessoa" data-modo="retrato"><b>Pessoa</b><span>Retrato de alguém.</span></label>
+</fieldset>
+<div class="vai"><button class="pds-botao" id="pintar" type="button" disabled>Pintar</button><span class="pds-texto-suave" id="falta" role="status"></span></div></div>
 </section>
-<section id="passos" hidden><h2>Passo a passo</h2><p class="pds-texto-suave">As bolinhas são as cores que entram em cada passo.</p><ol class="grade" id="lista"></ol><button class="pds-botao pds-botao--contorno" id="folha" type="button">Baixar passo a passo</button></section>
-<section id="deperto" hidden><h2 id="titperto"></h2><p class="pds-texto-suave">Em cima, só a tinta que entra em cada passo. Embaixo, como a pintura vai ficando.</p><ul class="grade" id="petalas"></ul></section>
+<div class="pds-alerta pds-alerta--erro" id="erro" role="alert" hidden><strong class="pds-alerta__titulo">Não deu certo</strong><p id="porque"></p><button class="pds-botao pds-botao--contorno" id="comocena" type="button" hidden>Pintar como paisagem, rua ou jardim</button></div>
+<section id="obra" aria-label="Sua aquarela" hidden>
+<div class="lado"><div><p id="estado" role="status"></p><progress class="pds-progresso" id="barra" max="1" value="0" aria-label="Andamento da pintura" hidden></progress></div>
+<div class="acoes" id="depois" hidden><button class="pds-botao" id="baixa" type="button">Baixar aquarela</button><button class="pds-botao pds-botao--contorno" id="outra" type="button">Pintar outra variação</button><button class="pds-botao pds-botao--contorno" id="muda" type="button">Mudar a foto ou o tipo</button></div></div>
+<figure><canvas id="tela" role="img" aria-label="Aquarela"></canvas><span class="pds-carregando" id="espera" aria-hidden="true"></span><div class="pds-passos" id="ir" role="group" aria-label="Passos da pintura" hidden></div></figure>
+</section>
+<section id="passos" hidden><h2>Passo a passo</h2><p class="pds-texto-suave">As manchas são as cores que entram em cada passo.</p><ol id="lista"></ol><button class="pds-botao" id="folha" type="button">Baixar passo a passo</button></section>
+<section id="deperto" hidden><h2 id="titperto"></h2><p class="pds-texto-suave">Em cima, só a tinta que entra em cada passo. Embaixo, como a pintura vai ficando.</p><ul id="petalas"></ul></section>
 </main>
 <footer><a class="pds-link" href="https://github.com/aliceoq/camadas">Ver o código no GitHub</a></footer>
 </div><script type="module">
 import {festejar} from './estilo/por-do-sol.js';
-const $=i=>document.getElementById(i), w=new Worker('./trabalho.js',{type:'module'}), x=$('tela').getContext('2d'), q=new URLSearchParams(location.search), calmo=matchMedia('(prefers-reduced-motion:reduce)'); let espera=null, pronta=false, falhou=false, semente=55, folhas=null;   // folhas: o que está na tela, para ver de novo e baixar
+const $=i=>document.getElementById(i), w=new Worker('./trabalho.js',{type:'module'}), x=$('tela').getContext('2d'), q=new URLSearchParams(location.search), calmo=matchMedia('(prefers-reduced-motion:reduce)'); let espera=null, pronta=false, falhou=false, semente=55, folhas=null, nova=null, pintando=false;   // folhas: o que está na tela, para ver de novo e baixar; nova: a foto que ainda não foi para o trabalho.js
 const vaiPara=e=>e.scrollIntoView({behavior:calmo.matches?'auto':'smooth',block:'start'});
-const erro=t=>{ $('erro').hidden=!t; $('porque').textContent=t||''; }, trava=v=>{ for(const b of ['escolhe','exemplo','outra','baixa','modo']) $(b).disabled=v; $('barra').hidden=!v; $('depois').hidden=v||!pronta; $('escolhe').classList.toggle('pds-botao--contorno',!v&&pronta); };   // um botão cheio por tela
+const erro=t=>{ $('erro').hidden=!t; $('porque').textContent=t||''; $('comocena').hidden=true; }, tipo=()=>document.querySelector('[name=tipo]:checked');
+const confere=()=>{ const f=!$('tem').hidden, t=tipo(); $('pintar').disabled=pintando||!f||!t; $('falta').textContent=pintando?'Pintando…':f&&t?'':f?'Falta dizer o que tem na foto.':t?'Falta escolher a foto.':'Escolha a foto e o que tem nela.'; };
+const trava=v=>{ pintando=v; for(const b of ['escolhe','troca','exemplo','outra','baixa','tipos']) $(b).disabled=v; $('barra').hidden=!v; $('depois').hidden=v||!pronta; confere(); };
 w.onmessage=({data:m})=>{ if(m.k) $('barra').value=m.k; if(m.t&&m.tipo!=='pronto') $('estado').textContent=m.t;
   if(m.tipo==='passo'){ $('espera').hidden=true; $('tela').width=m.W; $('tela').height=m.H; x.putImageData(new ImageData(m.px,m.W,m.H),0,0); }
-  if(m.tipo==='pronto'){ pronta=true; falhou=false; trava(false); mostraPassos(m); $('estado').innerHTML='<span class="pds-status pds-status--sucesso"></span>'; $('estado').firstChild.textContent=`Pronta em ${m.total.toFixed(0)} s`; festejar($('estado').firstChild); espera&&espera.ok(m); }
-  if(m.tipo==='erro'){ $('espera').hidden=true; falhou=!!m.temFoto; pronta=false; trava(false); $('estado').textContent=''; $('obra').hidden=!falhou; erro(m.erro[0].toUpperCase()+m.erro.slice(1)+'.'); vaiPara($('erro')); espera&&espera.no(new Error(m.erro)); } };
+  if(m.tipo==='pronto'){ pronta=true; falhou=false; nova=null; trava(false); mostraPassos(m); $('estado').innerHTML='<span class="pds-status pds-status--sucesso"></span>'; $('estado').firstChild.textContent=`Pronta em ${m.total.toFixed(0)} s`; festejar($('estado').firstChild); espera&&espera.ok(m); }
+  if(m.tipo==='erro'){ $('espera').hidden=true; falhou=!!m.temFoto; if(falhou) nova=null; pronta=false; trava(false); $('estado').textContent=''; erro(m.erro[0].toUpperCase()+m.erro.slice(1)+'.'); $('comocena').hidden=!(falhou&&tipo()?.value==='flor'&&/fundo liso/.test(m.erro)); $('obra').hidden=true; vaiPara($('erro')); espera&&espera.no(new Error(m.erro)); } };
 w.onerror=e=>{ trava(false); erro('Este navegador não conseguiu abrir o programa: '+(e.message||'erro')+'.'); };
-const manda=d=>{ erro(''); pronta=false; trava(true); $('obra').hidden=false; for(const i of ['passos','deperto','ir']) $(i).hidden=true; $('barra').value=.01; d.modo=$('modo').value; const p=new Promise((ok,no)=>espera={ok,no}); p.catch(()=>{}); w.postMessage(d); return p; };
-async function abre(b){ let im; try{ im=await createImageBitmap(b); }catch{ erro('Não consegui abrir esse arquivo como foto.'); return vaiPara($('erro')); } semente=+q.get('semente')||55; $('modo').value='auto'; URL.revokeObjectURL($('foto').src); $('foto').src=URL.createObjectURL(b); $('tela').width=im.width; $('tela').height=im.height; $('espera').hidden=false; $('estado').textContent='Abrindo a foto…'; const p=manda({im,semente,forca:q.get('motor')}); vaiPara($('obra')); return p; }
-$('escolhe').onclick=()=>$('arquivo').click(); $('arquivo').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) abre(f); }; $('exemplo').onclick=async()=>abre(await (await fetch('./exemplos/flor-azul.png')).blob());
+const manda=d=>{ erro(''); pronta=false; trava(true); $('obra').hidden=false; for(const i of ['passos','deperto','ir']) $(i).hidden=true; $('barra').value=.01; d.modo=tipo().dataset.modo; const p=new Promise((ok,no)=>espera={ok,no}); p.catch(()=>{}); w.postMessage(d); return p; };
+async function abre(b,qual){ let im; try{ im=await createImageBitmap(b); }catch{ erro('Não consegui abrir esse arquivo como foto.'); vaiPara($('erro')); return false; } erro(''); nova=im; semente=+q.get('semente')||55; URL.revokeObjectURL($('foto').src); $('foto').src=URL.createObjectURL(b); $('vazia').hidden=true; $('tem').hidden=false; for(const t of document.querySelectorAll('[name=tipo]')) t.checked=t.value===qual; confere(); return true; }   // foto nova, tipo em branco: quem escolhe é a pessoa
+function pintar(){ if(pintando||!tipo()||$('tem').hidden) return; const d={semente}; if(nova){ Object.assign(d,{im:nova,forca:q.get('motor')}); $('tela').width=nova.width; $('tela').height=nova.height; $('estado').textContent='Abrindo a foto…'; } $('espera').hidden=!nova; const p=manda(d); vaiPara($('obra')); return p; }
+const pede=foco=>{ vaiPara($('pede')); $(foco)?.focus({preventScroll:true}); };
+$('desce').onclick=()=>pede($('tem').hidden?'escolhe':'troca'); $('muda').onclick=()=>pede('troca'); $('escolhe').onclick=$('troca').onclick=()=>$('arquivo').click(); $('arquivo').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) abre(f); };
+$('exemplo').onclick=async()=>{ if(await abre(await (await fetch('./exemplos/flor-azul.png')).blob(),'flor')) pede('pintar'); }; $('tipos').onchange=confere; $('pintar').onclick=pintar; $('comocena').onclick=()=>{ document.querySelector('[value=cena]').checked=true; confere(); pintar(); };
 const tela=(px,w,h)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').putImageData(new ImageData(px,w,h),0,0); return c; };
 const cabeca=(n,tons)=>{ const d=document.createElement('div'), b=document.createElement('b'); d.className='cab'; b.textContent=n; d.append(b,...tons.map(t=>{ const i=document.createElement('i'); i.style.background=`rgb(${t})`; return i; })); return d; };
 function vePasso(i){ x.drawImage(folhas.passos[i][2],0,0); [...$('ir').children].forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')); $('tela').setAttribute('aria-label',i===folhas.passos.length-1?'Aquarela pronta':`Aquarela no passo ${i+1}`); }
 function mostraPassos(m){ folhas={passos:[],perto:[]};
-  $('lista').replaceChildren(...m.etapas.map((e,i)=>{ const li=document.createElement('li'), b=document.createElement('button'), c=tela(e.px,m.W,m.H); folhas.passos.push([i+1,e.tons,c]); b.type='button'; b.className='pds-cartao'; b.append(cabeca(i+1,e.tons),c); b.setAttribute('aria-label',`Ver o passo ${i+1} em tamanho grande`); b.onclick=()=>{ vePasso(i); vaiPara($('obra')); }; li.append(b); return li; }));
+  $('lista').replaceChildren(...m.etapas.map((e,i)=>{ const li=document.createElement('li'), c=tela(e.px,m.W,m.H); folhas.passos.push([i+1,e.tons,c]); c.setAttribute('role','img'); c.setAttribute('aria-label',`A pintura no passo ${i+1}`); li.append(cabeca(i+1,e.tons),c); return li; }));
   $('ir').replaceChildren(...m.etapas.map((_,i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',`Passo ${i+1}`); b.onclick=()=>vePasso(i); return b; })); vePasso(m.etapas.length-1);
-  $('petalas').replaceChildren(...m.perto.map(e=>{ const li=document.createElement('li'), a=tela(e.so,m.pw,m.ph), b=tela(e.junto,m.pw,m.ph); li.className='pds-cartao'; a.setAttribute('role','img'); a.setAttribute('aria-label',`Só a tinta do passo ${e.passo}`); b.setAttribute('role','img'); b.setAttribute('aria-label',`A pintura depois do passo ${e.passo}`); folhas.perto.push([e.passo,e.tons,a,b]); li.append(cabeca(e.passo,e.tons),a,b); return li; }));
+  $('petalas').replaceChildren(...m.perto.map(e=>{ const li=document.createElement('li'), a=tela(e.so,m.pw,m.ph), b=tela(e.junto,m.pw,m.ph); a.setAttribute('role','img'); a.setAttribute('aria-label',`Só a tinta do passo ${e.passo}`); b.setAttribute('role','img'); b.setAttribute('aria-label',`A pintura depois do passo ${e.passo}`); folhas.perto.push([e.passo,e.tons,a,b]); li.append(cabeca(e.passo,e.tons),a,b); return li; }));
   $('titperto').textContent=m.modo==='flor'?'As pétalas de perto':'Um pedaço de perto'; $('passos').hidden=$('ir').hidden=false; $('deperto').hidden=!m.perto.length; }
-function folha(){ const {passos,perto}=folhas, w=620, g=40, t=56, h=Math.round(w*passos[0][2].height/passos[0][2].width), n=perto.length, L=3*w+4*g, v=n?Math.round((L-g*(n+1))/n):0, u=n?Math.round(v*perto[0][2].height/perto[0][2].width):0, c=document.createElement('canvas'), y=c.getContext('2d'); c.width=L; c.height=Math.ceil(passos.length/3)*(h+g+t)+(n?t+2*u+20+g:0)+g; y.fillStyle='#FDF8FD'; y.fillRect(0,0,c.width,c.height); y.imageSmoothingQuality='high'; y.font='700 34px Onest,system-ui,sans-serif';
+function folha(){ const {passos,perto}=folhas, w=620, g=40, t=56, h=Math.round(w*passos[0][2].height/passos[0][2].width), n=perto.length, L=3*w+4*g, v=n?Math.round((L-g*(n+1))/n):0, u=n?Math.round(v*perto[0][2].height/perto[0][2].width):0, c=document.createElement('canvas'), y=c.getContext('2d'); c.width=L; c.height=Math.ceil(passos.length/3)*(h+g+t)+(n?t+2*u+20+g:0)+g; y.fillStyle='#FBF9F4'; y.fillRect(0,0,c.width,c.height); y.imageSmoothingQuality='high'; y.font='700 34px Onest,system-ui,sans-serif';
   const cab=(X,Y,n,tons)=>{ y.fillStyle='#2A1A3E'; y.fillText(n,X,Y+34); tons.forEach((t,i)=>{ y.fillStyle=`rgb(${t})`; y.beginPath(); y.arc(X+58+i*48,Y+23,19,0,7); y.fill(); }); };
   passos.forEach(([n,tons,o],i)=>{ const X=g+(i%3)*(w+g), Y=g+(i/3|0)*(h+g+t); cab(X,Y,n,tons); y.drawImage(o,X,Y+t,w,h); }); const Y0=g+Math.ceil(passos.length/3)*(h+g+t); perto.forEach(([n,tons,a,b],i)=>{ const X=g+i*(v+g); cab(X,Y0,n,tons); y.drawImage(a,X,Y0+t,v,u); y.drawImage(b,X,Y0+t+u+20,v,u); }); return c; }
 const salva=(c,nome)=>c.toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=nome; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); });
 $('folha').onclick=async()=>{ await document.fonts.load('700 34px Onest').catch(()=>{}); salva(folha(),'passo-a-passo.png'); }; $('baixa').onclick=()=>salva(folhas.passos.at(-1)[2],'aquarela.png');
-$('outra').onclick=()=>{ semente=1+Math.floor(Math.random()*99999); manda({semente}); }; $('modo').onchange=()=>{ if(pronta||falhou) manda({semente}); };   // mesma foto, outro jeito de pintar
-addEventListener('dragover',e=>e.preventDefault()); addEventListener('drop',e=>{ e.preventDefault(); const f=e.dataTransfer.files[0]; if(f&&!$('escolhe').disabled) abre(f); });
-window.teste={abre,manda,folha};
+$('outra').onclick=()=>{ semente=1+Math.floor(Math.random()*99999); manda({semente}); };
+addEventListener('dragover',e=>{ e.preventDefault(); $('vazia').classList.add('solta'); }); addEventListener('dragleave',e=>{ if(!e.relatedTarget) $('vazia').classList.remove('solta'); }); addEventListener('drop',async e=>{ e.preventDefault(); $('vazia').classList.remove('solta'); const f=e.dataTransfer.files[0]; if(f&&!pintando&&await abre(f)) vaiPara($('pede')); }); confere();
+window.teste={abre,pintar,manda,folha};
 </script></body></html>
