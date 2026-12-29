@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-acao="pessego" data-fundo="canto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Como funciona · Foto em aquarela</title>
+<meta name="description" content="Como a página transforma uma foto em aquarela: separa as partes, escolhe as cores e simula a água."><link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="estilo/por-do-sol.css"><link rel="stylesheet" href="estilo/estampa-estrelas.css">
+<style>
+header{padding:var(--pds-esp-7) 0 var(--pds-esp-5)}header p{max-width:30rem;margin:2.2rem 0 0}
+section{margin-top:var(--pds-esp-8)}section>p{max-width:38rem}section>p:last-child{margin-bottom:0}
+.fila{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--pds-esp-4);margin:var(--pds-esp-5) 0 0;padding:0;list-style:none}.fila .pds-cartao{padding:var(--pds-esp-4)}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:var(--pds-raio-p)}figcaption{margin-top:var(--pds-esp-3)}figcaption b{display:block}
+.pds-lista{max-width:46rem}
+footer{margin:var(--pds-esp-8) 0}
+@media(max-width:46rem){header{padding-top:var(--pds-esp-5)}section{margin-top:var(--pds-esp-7)}.fila{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pds-esp-3)}.fila .pds-cartao{padding:var(--pds-esp-3);border-radius:18px}}
+</style></head><body><div class="pds-folha">
+<nav class="pds-nav" aria-label="Principal"><ul class="pds-nav__links"><li><a class="pds-nav__link" href="./">Pintar</a></li><li><a class="pds-nav__link" href="como-funciona.html" aria-current="page">Como funciona</a></li></ul></nav>
+<header><h1 class="pds-nome">Como funciona</h1>
+<p class="pds-texto-suave">A página descobre o que tem na foto, escolhe as cores e calcula como a água espalharia a tinta no papel.</p></header>
+<main>
+<section><h2>1. Achar as partes da foto</h2>
+<p>Dois modelos pequenos de inteligência artificial olham a foto. Um separa as partes: cada flor, cada botão, o caule. O outro acha as linhas, que ajudam a fazer o lápis.</p>
+<p>Eles só dizem onde está cada coisa. Quem pinta são contas escritas para imitar água e tinta.</p>
+<ul class="fila" style="--n:3">
+<li class="pds-cartao"><figure><img src="explica/foto.webp" width="560" height="746" alt="Foto de três flores azuis com botões verdes"><figcaption><b>A foto</b></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/partes.webp" width="560" height="746" loading="lazy" alt="A mesma imagem com cada flor, botão e caule em uma cor diferente"><figcaption><b>As partes</b></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/linhas.webp" width="560" height="746" loading="lazy" alt="A mesma imagem só com o contorno das flores e dos caules"><figcaption><b>As linhas</b></figcaption></figure></li></ul></section>
+
+<section><h2>2. Escolher as cores</h2>
+<p>As cores saem da própria foto e ficam mais vivas. Em cada parte entram também cores vizinhas, como um pouco de roxo e turquesa no azul.</p>
+<p>Na aquarela não se pinta de branco: o claro é o papel aparecendo. A página segue a mesma regra. Cada camada de tinta tira um pouco da luz do papel, então pintar por cima só escurece.</p></section>
+
+<section><h2>3. Simular a água</h2>
+<p>É isso que deixa a pintura com cara de aquarela, e não de filtro. Cada mancha passa por estas etapas:</p>
+<ol class="fila" style="--n:4">
+<li class="pds-cartao"><figure><img src="explica/mancha-chapada.webp" width="560" height="420" loading="lazy" alt="Mancha lisa, metade azul e metade roxa"><figcaption><b>Tinta lisa</b><span class="pds-texto-suave">Duas cores lado a lado, sem água.</span></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/mancha-agua.webp" width="560" height="420" loading="lazy" alt="As duas cores misturadas no meio da mancha"><figcaption><b>Água</b><span class="pds-texto-suave">As cores correm e se misturam.</span></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/mancha-seca.webp" width="560" height="420" loading="lazy" alt="A mancha com a beirada mais escura"><figcaption><b>Secagem</b><span class="pds-texto-suave">A beirada seca primeiro e junta mais tinta.</span></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/mancha-papel.webp" width="560" height="420" loading="lazy" alt="A mancha com a textura do papel"><figcaption><b>Papel</b><span class="pds-texto-suave">A tinta assenta nos vãos do papel.</span></figcaption></figure></li></ol></section>
+
+<section><h2>4. Montar o passo a passo</h2>
+<p>A pintura é feita em camadas, do claro para o escuro. O passo a passo mostra essas mesmas camadas, na ordem em que entraram. Por isso o último passo é igual à aquarela pronta.</p>
+<ol class="fila" style="--n:4">
+<li class="pds-cartao"><figure><img src="explica/passo1.webp" width="560" height="723" loading="lazy" alt="Só o desenho a lápis"><figcaption><b>Lápis</b></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/passo3.webp" width="560" height="723" loading="lazy" alt="Fundo e pétalas com tinta bem clara"><figcaption><b>Cores claras</b></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/passo5.webp" width="560" height="723" loading="lazy" alt="Pétalas com azul mais forte, roxo e turquesa"><figcaption><b>Cores vizinhas</b></figcaption></figure></li>
+<li class="pds-cartao"><figure><img src="explica/final.webp" width="560" height="723" loading="lazy" alt="Aquarela pronta, com sombras, caules e respingos"><figcaption><b>Pronta</b></figcaption></figure></li></ol></section>
+
+<section><h2>Onde tudo acontece</h2>
+<p>No seu aparelho. O site só entrega os arquivos da página e dos modelos. A foto não é enviada para lugar nenhum, e não existe servidor pintando do outro lado.</p>
+<p>Na primeira vez são cerca de 107&nbsp;MB para baixar. Depois o navegador costuma guardar esses arquivos. A pintura leva de meio minuto a pouco mais de um minuto em um computador com placa de vídeo, e demora mais sem ela.</p></section>
+
+<section><h2>Onde ela erra</h2>
+<p>Fotos com um assunto claro e fundo liso ficam melhores. Com muito detalhe pequeno, como folhas e janelas, o desenho a lápis pode ficar carregado. Em retratos, o rosto pode perder a semelhança.</p>
+<p>O tipo da foto também é um palpite. Se ele estiver errado, troque em “Tipo de foto”.</p></section>
+
+<section><h2>Feito com</h2>
+<ul class="pds-lista">
+<li><a href="https://github.com/facebookresearch/sam2"><b>SAM 2.1</b><span class="pds-texto-suave">separa as partes</span><span class="pds-lista__guia"></span><b>Apache 2.0</b></a></li>
+<li><a href="https://github.com/xavysp/TEED"><b>TEED</b><span class="pds-texto-suave">acha as linhas</span><span class="pds-lista__guia"></span><b>MIT</b></a></li>
+<li><a href="https://github.com/microsoft/onnxruntime"><b>ONNX Runtime</b><span class="pds-texto-suave">roda os modelos no navegador</span><span class="pds-lista__guia"></span><b>MIT</b></a></li>
+<li><a href="https://aliceoq.github.io/design-system/"><b>Pôr do sol</b><span class="pds-texto-suave">o visual da página</span><span class="pds-lista__guia"></span></a></li></ul></section>
+</main>
+<footer><a class="pds-botao" href="./">Pintar uma foto</a></footer>
+</div></body></html>
