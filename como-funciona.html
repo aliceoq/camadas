@@ -52,7 +52,7 @@ footer{margin:var(--pds-esp-8) 0}
 estabilidade                &gt; 0,82   // área com logit &gt; 1 ÷ área com logit &gt; -1
 repetição (IoU entre duas)  ≤ 0,70   // fica a de maior nota</code></pre>
 <h3>TEED: um mapa de bordas</h3>
-<p>A foto entra com 640 pixels no lado maior, em BGR e com a média do ImageNet subtraída. Sai um mapa com a força da borda em cada pixel, esticado entre o percentil 5 e o máximo. Ele ajuda no lápis e nas divisas entre pétalas.</p></section>
+<p>A foto entra em BGR e com a média do ImageNet subtraída. Sai um mapa com a força da borda em cada pixel, esticado entre o percentil 5 e o máximo. São quatro leituras, com 1280, 640, 480 e 320 pixels no lado maior. A maior dá o traço exato do lápis, e as menores dizem quais linhas importam de longe. Nas flores, só a leitura de 640 é usada.</p></section>
 
 <section id="partes"><h2>Da máscara às partes</h2>
 <p>As máscaras do SAM se sobrepõem e perdem caules finos. Nas flores, o programa em <code>solta.js</code> completa o trabalho, com a foto em 1600 pixels no lado maior:</p>
@@ -106,6 +106,8 @@ tinta(j) += fluxo(i → j)                      // o que sai de um entra no outr
 <ol class="etapas">
 <li><b>Regiões.</b> O que o SAM não cobriu é dividido por k-means em 7 cores. Depois, regiões vizinhas são unidas aos pares, da mais parecida para a menos, até a diferença passar de um limite.</li>
 <li><b>Casos especiais.</b> Um horizonte quase reto separa céu e mar. Galhos com céu no meio são separados por um limiar de Otsu, e o céu é pintado inteiro por trás deles.</li>
+<li><b>Texturas simplificadas.</b> Parede de tijolo é achada pela repetição das fiadas, e pelúcia pela textura miúda numa forma de cor única. As duas viram uma lavada lisa, com só alguns tijolos ou fios de pelo por cima.</li>
+<li><b>Luz e massas.</b> Com sol, a sombra grande entra numa lavada só, no fim. Moitas floridas são pintadas em toques, sem contorno.</li>
 <li><b>Primeira camada.</b> Cada região é uma poça, da maior para a menor.</li>
 <li><b>Três camadas no seco.</b> Cada uma calcula o que falta, <code>max(alvo - pintado, 0)</code>, e pinta só ali, com pincel cada vez menor.</li>
 <li><b>Foco.</b> Onde a foto é nítida, a borda fica seca e entra traço de caneta. Onde é borrada, a tinta se dissolve.</li></ol>

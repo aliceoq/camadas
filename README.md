@@ -26,6 +26,9 @@ Depois abra http://localhost:8124/camadas/
 | `solta.js` | pinta flores com fundo liso |
 | `cena.js` | pinta paisagens, casas e retratos |
 | `nucleo.js` | água, tinta e textura do papel |
+| `preparo.js` | limpa a foto e acha sombras e flores antes de pintar cenas |
+| `desenho.js` e `decalque.js` | decidem quais linhas entram no lápis das cenas |
+| `tijolo.js` e `pelucia.js` | acham parede de tijolo e pelúcia, para simplificar a textura |
 | `linhas.js` | transforma as linhas da foto em traços de lápis |
 | `modelos/` | modelos que acham as partes e as linhas |
 | `motor/` | programa que roda os modelos no navegador |
