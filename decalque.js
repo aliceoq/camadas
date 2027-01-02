@@ -36,4 +36,4 @@ export function lapisPorRegiao(ls,foto,{cacho=null}={}){
   const q=[]; for(let k=1;k<=R.n;k++) if(t[k]>20) q.push([a[k]/b[k],t[k]]); q.sort((x,y)=>x[0]-y[0]); let to=0; for(const x of q) to+=x[1]; let ac=0, alvo=1; for(const x of q){ ac+=x[1]; if(ac>.6*to){ alvo=x[0]; break; } }
   const peso=new Float32Array(R.n+1); for(let k=1;k<=R.n;k++){ const nit=a[k]/(b[k]+1e-6)/alvo, len=t[k]/e; peso[k]=Math.max(ss(nit,.45,.8)*ss(len,14,34),.75*ss(len,90,220)); }
   // o peso do traço vale também para a beirada macia dele
-  const P0=new Float32Array(n); for(let i=0;i<n;i++) P0[i]=peso[R.l[i]]; const P=maxi(P0,w,h,2); let massa=0; for(let i=0;i<n;i++) massa+=T[i]/n; return {v:v.map((x,i)=>x*P[i]*(1-T[i])),T,massa,w,h}; }
+  const P0=new Float32Array(n); for(let i=0;i<n;i++) P0[i]=peso[R.l[i]]; const P=maxi(P0,w,h,2); let massa=0; for(let i=0;i<n;i++) massa+=T[i]/n; return {v:v.map((x,i)=>x*P[i]*(1-T[i])),T,T0,massa,w,h}; }

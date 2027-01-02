@@ -16,7 +16,10 @@ export function achaTijolo(foto,k){
   const grade=new Uint8Array(n); // grade e corrimão são da mesma cor, mas as linhas ficam em pé
   { const hx=G(ex,w,h,16*k), hy=G(ey,w,h,16*k); let v=new Uint8Array(n); for(let i=0;i<n;i++) v[i]=hx[i]>1.25*hy[i]&&hx[i]>.05?1:0; v=cresce(encolhe(v,w,h,12*k),w,h,20*k); for(let i=0;i<n;i++) if(v[i]){ if(q[i]>.3) grade[i]=1; pa[i]=0; } const o=encolhe(cresce(grade,w,h,8*k),w,h,8*k); grade.set(comp(o,w,h,Math.round(6000*k*k))); pa=cresce(encolhe(pa,w,h,5*k),w,h,5*k); }
   const l=new Int32Array(n), f=new Int32Array(n), m=new Uint8Array(n); let N=0, s=0; for(let i=0;i<n;i++) if(pa[i]&&!l[i]){ N++; let a=0,b=1,c=0; f[0]=i; l[i]=N; while(a<b){ const p=f[a++],x=p%w; c+=sem[p]; for(const z of [x?p-1:-1,x<w-1?p+1:-1,p-w,p+w]) if(z>=0&&z<n&&pa[z]&&!l[z]){ l[z]=N; f[b++]=z; } } if(b>.002*n&&c>.08*b){ for(let a=0;a<b;a++) m[f[a]]=1; s+=b; } }
-  for(let i=0;i<n;i++) if(grade[i]) m[i]=0; return {M:m,grade,p,me,fr:s/n};
+  for(let i=0;i<n;i++) if(grade[i]) m[i]=0;
+  // na dúvida, não é tijolo: a parede precisa ser avermelhada (parede creme com frisos também tem linhas repetidas)
+  { let a=0,b=0,c=0; for(let i=0;i<n;i++) if(m[i]){ a+=rgb[i*3]; b+=rgb[i*3+1]; c+=rgb[i*3+2]; } const verm=(a-b)/(a-c+1); if(me<.15||verm<.45||a<1.3*b) return {fr:0,me,p,verm}; }
+  return {M:m,grade,p,me,fr:s/n};
 }
 // a parede fica lisa, só com as manchas grandes; nenhuma linha de rejunte sobra para virar traço
 export function alisa(foto,T,k){ const {w,h}=foto, n=w*h, m=Float32Array.from(T.M), s=9*k, a=G(m,w,h,s), rgb=Uint8Array.from(foto.rgb), v=G(m,w,h,1.2*k); for(let c=0;c<3;c++){ const t=new Float32Array(n); for(let i=0;i<n;i++) t[i]=m[i]*foto.rgb[i*3+c]; const g=G(t,w,h,s); for(let i=0;i<n;i++) if(m[i]) rgb[i*3+c]=Math.round(foto.rgb[i*3+c]*(1-v[i])+v[i]*g[i]/(a[i]+1e-4)); }

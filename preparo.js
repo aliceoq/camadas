@@ -22,12 +22,25 @@ export function acha(foto,k){
   // a beirada acompanha a foto, não o borrão
   { const l2=G(lum,w,h,px(3)), d=dist(nao(S),w,h), e=dist(S,w,h), T=new Uint8Array(n); for(let i=0;i<n;i++) T[i]=F[i]?0:S[i]?(e[i]>px(22)||l2[i]<corte+.10?1:0):(d[i]<px(20)&&l2[i]<corte-.02&&vd[i]<.5?1:0); const g=G(T,w,h,px(4)); S=Uint8Array.from(g,v=>v>.5?1:0); S=grandes(S,w,h,.015*n); const fu=grandes(nao(S),w,h,900*k*k); S=Uint8Array.from(fu,v=>v?0:1); for(let i=0;i<n;i++) if(F[i]) S[i]=0; }
   let c=0,s=0; for(let i=0;i<n;i++){ c+=F[i]; s+=S[i]; } if(s>.65*n) S.fill(0);
+  // sombra de verdade é escura por inteiro. Se a mancha tem muita parede clara no meio, são portas, janelas e carros escuros, e não sombra
+  if(s){ const q=[]; for(let i=0;i<n;i+=3) if(S[i]) q.push(lum[i]); q.sort((x,y)=>x-y); if(q.length&&(q[q.length>>1]>.42*p85||q[q.length*.9|0]>.62*p85)){ S.fill(0); s=0; } }
   return {F,S,f,lum,fr:c/n,sr:s/n,sol,ensol,p85,p10};
 }
 // foto como seria sem a sombra (a sombra volta depois, numa lavada só) e com papel limpo no lugar dos cachos
 export const LAVADA=[.67,.61,.40];
+// sombra apaga a cor: mancha escura e muito colorida é coisa escura (mesa de madeira, fruta, pano). Flor roxa ou rosa tem azul; molho, carne e pano vermelho não
+function confere(m,n){ const sat=[], az=[]; for(let i=0;i<n;i+=5){ if(!m.S[i]&&!m.F[i]) continue; const r=m.f[0][i],g=m.f[1][i],b=m.f[2][i],x=Math.max(r,g,b),y=Math.min(r,g,b); if(m.S[i]) sat.push((x-y)/(x+.004)); if(m.F[i]&&x-y>.1) az.push(x===b?1:(b-g)/(r-g+.004)); } const me=v=>v.sort((a,b)=>a-b)[v.length>>1]; if(sat.length&&me(sat)>.45) m.S.fill(0); if(az.length&&me(az)<.32) m.F.fill(0); }
+// bicho preto, canto escuro: a pintura abre o escuro um pouco e reforça o que mal se distingue, como o olho faz
+export function abre(foto,k){ const {w,h}=foto, n=w*h, L=new Float32Array(n), rgb=Uint8Array.from(foto.rgb); for(let i=0;i<n;i++) L[i]=(.3*rgb[i*3]+.59*rgb[i*3+1]+.11*rgb[i*3+2])/255; const l=G(L,w,h,1.4*k), b=G(L,w,h,42*k), z=G(L,w,h,90*k);
+  for(let i=0;i<n;i++){ const p=lim((.36-Math.max(b[i],.6*z[i]))/.18,0,1); if(p<=0) continue; const d=l[i]-b[i], v=Math.max(.02,b[i]+.02*p+d*(1+1.2*p*lim(1-Math.abs(d)/.5,0,1))), q=lim((v+.02)/(l[i]+.02),.55,2.1); for(let c=0;c<3;c++) rgb[i*3+c]=Math.min(255,Math.round(rgb[i*3+c]*q)); }
+  return {...foto,rgb}; }
+// azul vivo que desce da borda de cima é céu fundo, não sombra
+function semCeu(S,f,w,h,k){ const n=w*h, b=[0,1,2].map(c=>G(f[c],w,h,5*k)), a=new Uint8Array(n); for(let i=0;i<n;i++) a[i]=b[2][i]-b[0][i]>.38*b[2][i]&&b[2][i]>b[1][i]+.04&&b[2][i]>.16?1:0;
+  const {l,tam}=rot(a,w,h), t=new Float64Array(tam.length); for(let x=0;x<w;x++) for(let y=0;y<3;y++) if(l[y*w+x]) t[l[y*w+x]]++; const q=new Uint8Array(n); for(let i=0;i<n;i++) q[i]=l[i]&&t[l[i]]>.2*w?1:0; if(!q.some(v=>v)) return S;
+  const z=cresce(q,w,h,9*k); return grandes(S.map((v,i)=>v&&!z[i]?1:0),w,h,.015*n); }
 export function limpa(foto,k,op){
-  const m=acha(foto,k), {w,h}=foto, n=w*h, S=op.sombra?m.S:new Uint8Array(n), F=op.flores?m.F:new Uint8Array(n), rgb=Uint8Array.from(foto.rgb), s=G(S,w,h,1.6*k), linha=Float32Array.from(foto.linha);
+  const m=acha(foto,k), {w,h}=foto, n=w*h; if(op.ceu){ m.S=semCeu(m.S,m.f,w,h,k); confere(m,n); }
+  const S=op.sombra?m.S:new Uint8Array(n), F=op.flores?m.F:new Uint8Array(n), rgb=Uint8Array.from(foto.rgb), s=G(S,w,h,1.6*k), linha=Float32Array.from(foto.linha);
   const bl=[0,1,2].map(c=>G(m.f[c],w,h,2.2*k));   // dentro da sombra, menos miudeza
   for(let i=0;i<n;i++){ if(s[i]>.01){ const v=bl.map(a=>-Math.log(lim(a[i],.03,1))), t=(v[0]+v[1]+v[2])/3, novo=Math.max(.10,.10+(t-.62)*.62); for(let c=0;c<3;c++){ const cor=novo+(v[c]-t)*.95-(LAVADA[c]-.56)*.55;   // a base já espera o azul da lavada
       rgb[i*3+c]=Math.round(rgb[i*3+c]*(1-s[i])+255*lim(Math.exp(-Math.max(0,cor)),0,1)*s[i]); } } if(F[i]) rgb[i*3]=rgb[i*3+1]=rgb[i*3+2]=250; }

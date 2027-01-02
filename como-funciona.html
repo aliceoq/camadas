@@ -93,6 +93,7 @@ tinta(j) += fluxo(i → j)                      // o que sai de um entra no outr
 
 <section id="passos"><h2>De onde vem o passo a passo</h2>
 <p>Cada camada fica guardada separada. Como a pintura é uma soma, e soma não depende da ordem, dá para mostrar as camadas na ordem boa de pintar: lápis, fundo, claros, médios, escuros e detalhes.</p>
+<p>Passo que quase não muda a folha é juntado ao seguinte. Nas cenas detalhadas, passo que faz coisa demais é dividido: por partes da foto, por tamanho da mancha, com as grandes antes das miúdas, ou em duas demãos, a segunda só no mais escuro.</p>
 <p>Nas pétalas a água já misturou tudo. O programa desfaz a mistura resolvendo, em cada pixel, quanto há da cor principal e quanto há da cor vizinha. As camadas abaixo, somadas, voltam a dar a flor:</p>
 <ol class="fila" style="--n:5">
 <li class="pds-cartao"><figure><img src="explica/camada1.webp" width="420" height="433" loading="lazy" alt="Azul muito claro na flor toda, com amarelo no miolo"><figcaption><b>Base clara</b></figcaption></figure></li>
@@ -104,31 +105,34 @@ tinta(j) += fluxo(i → j)                      // o que sai de um entra no outr
 <section id="cenas"><h2>Cenas e retratos</h2>
 <p>Nos outros tipos de foto, quem pinta é <code>cena.js</code>, com outro método:</p>
 <ol class="etapas">
+<li><b>Desenho.</b> Na pintura detalhada, <code>contorno.js</code> desenha como quem decalca. O contorno de cada coisa sai das máscaras do SAM, puxado para cima da linha que o TEED viu. Olhos e nariz entram como pintas pequenas. Depois vêm poucas linhas de dentro. Risco solto, feixe de riscos e contorno que a foto não confirma ficam de fora.</li>
 <li><b>Regiões.</b> O que o SAM não cobriu é dividido por k-means em 7 cores. Depois, regiões vizinhas são unidas aos pares, da mais parecida para a menos, até a diferença passar de um limite.</li>
 <li><b>Casos especiais.</b> Um horizonte quase reto separa céu e mar. Galhos com céu no meio são separados por um limiar de Otsu, e o céu é pintado inteiro por trás deles.</li>
 <li><b>Texturas simplificadas.</b> Parede de tijolo é achada pela repetição das fiadas, e pelúcia pela textura miúda numa forma de cor única. As duas viram uma lavada lisa, com só alguns tijolos ou fios de pelo por cima.</li>
-<li><b>Luz e massas.</b> Com sol, a sombra grande entra numa lavada só, no fim. Moitas floridas são pintadas em toques, sem contorno.</li>
-<li><b>Primeira camada.</b> Cada região é uma poça, da maior para a menor.</li>
-<li><b>Três camadas no seco.</b> Cada uma calcula o que falta, <code>max(alvo - pintado, 0)</code>, e pinta só ali, com pincel cada vez menor.</li>
-<li><b>Foco.</b> Onde a foto é nítida, a borda fica seca e entra traço de caneta. Onde é borrada, a tinta se dissolve.</li></ol>
+<li><b>Luz e massas.</b> Antes de pintar, a detalhada abre um pouco as partes escuras, para não perder a forma. Com sol, a sombra grande entra numa lavada só, no fim. Céu azul-escuro e objeto de cor forte não contam como sombra. Moitas floridas são pintadas em toques, sem contorno.</li>
+<li><b>Primeira camada.</b> Cada região é uma poça, da maior para a menor. Na detalhada, o fio de papel branco entre duas poças só fica onde há uma linha de verdade.</li>
+<li><b>Três camadas no seco.</b> Cada uma calcula o que falta, <code>max(alvo - pintado, 0)</code>, e pinta só ali, com pincel cada vez menor. Na detalhada, céu e degradê recebem uma demão macia só, e os poucos escuros de verdade, como pupila e vão de janela, entram no fim.</li>
+<li><b>Foco.</b> Onde a foto é nítida, a borda fica seca e o traço é mais firme. Onde é borrada, a tinta se dissolve.</li></ol>
+<p>Isso vale para a pintura detalhada. Na solta, <code>plano.js</code> primeiro troca a miudeza por planos de cor, com um filtro de Kuwahara. Entra uma camada só no seco, com pincel grande, e o traço é de lápis. O programa acha o ponto de mais interesse e, longe dele, deixa a tinta sumir no papel. O que está quase todo perto desse ponto fica inteiro.</p>
+<p>A detalhada também clareia nos cantos longe desse ponto, só que menos, e as manchas de água ficam nas áreas grandes.</p>
 <p>Retratos usam o mesmo código com pincéis menores. Quem diz que é uma pessoa é você, no formulário.</p></section>
 
 <section id="tempo"><h2>Quanto demora</h2>
 <p>Medido com a flor de exemplo, em um notebook com placa RTX 3050 e os modelos já guardados:</p>
 <div class="pds-tabela-rolagem" role="region" aria-label="Tempo de cada etapa" tabindex="0"><table class="pds-tabela"><thead><tr><th scope="col">Etapa</th><th scope="col">Tempo</th><th scope="col">Onde</th></tr></thead><tbody><tr><td>Abrir os modelos</td><td>1,8 s</td><td>Disco e placa</td></tr><tr><td>TEED</td><td>0,6 s</td><td>Processador</td></tr><tr><td>SAM, 576 pontos</td><td>6,8 s</td><td>Placa</td></tr><tr><td>Pintura e passo a passo</td><td>18,5 s</td><td>Processador</td></tr><tr><td><b>Total</b></td><td><b>27,7 s</b></td><td></td></tr></tbody></table></div>
-<p>Varia bastante: em outras rodadas a mesma flor levou de 42 a 57 segundos, e cenas chegaram a 77. Sem placa de vídeo, a leitura da foto pode levar alguns minutos. O WebAssembly usa uma linha de execução só, porque usar várias exige cabeçalhos HTTP que o GitHub Pages não deixa configurar.</p>
+<p>Varia bastante: em outras rodadas a mesma flor levou de 42 a 57 segundos. Cenas detalhadas demoram mais, porque têm mais desenho e mais camadas. Sem placa de vídeo, a leitura da foto pode levar alguns minutos. O WebAssembly usa uma linha de execução só, porque usar várias exige cabeçalhos HTTP que o GitHub Pages não deixa configurar.</p>
 <p>As manchas vêm de um gerador de números com semente fixa. A mesma foto, no mesmo aparelho, dá a mesma aquarela. “Pintar outra variação” troca a semente e pula os modelos, porque a leitura da foto já está na memória.</p></section>
 
 <section id="limites"><h2>Onde ela erra</h2>
 <ul class="etapas">
-<li><b>Detalhe pequeno.</b> A máscara do SAM tem 256 × 256. Folhas e janelas miúdas somem ou se juntam, e o lápis pode ficar carregado.</li>
+<li><b>Detalhe pequeno.</b> A máscara do SAM tem 256 × 256. Folhas e janelas miúdas somem ou se juntam, e figuras pequenas e distantes podem ficar sem forma.</li>
 <li><b>Rostos.</b> O programa não sabe o que é um olho ou uma boca. Ele só vê regiões de cor, então a semelhança pode se perder.</li>
-<li><b>Pouco contraste.</b> Assunto da cor do fundo confunde a separação.</li>
-<li><b>Tipo da foto.</b> Quem escolhe é você. “Paisagem, rua ou jardim” e “Personagem ou objeto” usam hoje o mesmo jeito de pintar.</li>
+<li><b>Pouco contraste.</b> Assunto da cor do fundo confunde a separação. Coisas iguais encostadas, como duas frutas, podem virar uma só.</li>
+<li><b>Tipo da foto.</b> Quem escolhe é você. “Paisagem, rua ou jardim” e “Personagem ou objeto” usam hoje o mesmo jeito de pintar, solto ou detalhado.</li>
 <li><b>Água simplificada.</b> A secagem é uma aproximação feita para parecer certa. Não é uma simulação física completa de fluido.</li></ul></section>
 
 <section id="fontes"><h2>Código e fontes</h2>
-<p>O código da pintura não passa por compilação: o que o navegador roda é o mesmo que está no repositório. Dá para ler <a class="pds-link" href="trabalho.js">trabalho.js</a>, <a class="pds-link" href="nucleo.js">nucleo.js</a>, <a class="pds-link" href="solta.js">solta.js</a>, <a class="pds-link" href="cena.js">cena.js</a> e <a class="pds-link" href="linhas.js">linhas.js</a>.</p>
+<p>O código da pintura não passa por compilação: o que o navegador roda é o mesmo que está no repositório. Dá para ler <a class="pds-link" href="trabalho.js">trabalho.js</a>, <a class="pds-link" href="nucleo.js">nucleo.js</a>, <a class="pds-link" href="solta.js">solta.js</a>, <a class="pds-link" href="cena.js">cena.js</a>, <a class="pds-link" href="contorno.js">contorno.js</a> e <a class="pds-link" href="linhas.js">linhas.js</a>.</p>
 <ul class="pds-lista">
 <li><a href="https://github.com/facebookresearch/sam2"><b>SAM 2.1</b><span class="pds-texto-suave">separa as partes</span><span class="pds-lista__guia"></span><b>Apache 2.0</b></a></li>
 <li><a href="https://github.com/xavysp/TEED"><b>TEED</b><span class="pds-texto-suave">acha as linhas</span><span class="pds-lista__guia"></span><b>MIT</b></a></li>

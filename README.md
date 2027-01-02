@@ -27,7 +27,9 @@ Depois abra http://localhost:8124/camadas/
 | `cena.js` | pinta paisagens, casas e retratos |
 | `nucleo.js` | água, tinta e textura do papel |
 | `preparo.js` | limpa a foto e acha sombras e flores antes de pintar cenas |
+| `contorno.js` | faz o desenho a lápis da pintura detalhada |
 | `desenho.js` e `decalque.js` | decidem quais linhas entram no lápis das cenas |
+| `plano.js` | troca a miudeza por planos de cor, na pintura solta |
 | `tijolo.js` e `pelucia.js` | acham parede de tijolo e pelúcia, para simplificar a textura |
 | `linhas.js` | transforma as linhas da foto em traços de lápis |
 | `modelos/` | modelos que acham as partes e as linhas |
